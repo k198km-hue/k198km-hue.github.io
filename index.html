@@ -61,6 +61,33 @@ footer.site p{margin:4px 0}
 footer.site a{text-decoration:underline; text-underline-offset:2px}
 .skip{position:absolute; left:-9999px}
 .skip:focus{left:12px; top:12px; background:#fff; padding:8px 12px; border:1px solid var(--line); border-radius:8px}
+/* ---- Shop section ---- */
+.shop{margin-top:46px; padding-top:30px; border-top:1px solid var(--line)}
+.shop .kicker{font-size:.8rem; font-weight:800; letter-spacing:.08em; color:var(--accent); text-transform:uppercase; margin:0 0 6px}
+.shop h2{font-size:clamp(1.35rem,3.2vw,1.8rem); letter-spacing:-.02em; margin:0 0 8px; line-height:1.3}
+.shop .lead{color:var(--muted); margin:0; max-width:62ch; font-size:.98rem}
+.ladder{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 6px}
+.ladder span{background:var(--brand-soft); color:var(--brand); font-weight:700; font-size:.85rem; border-radius:999px; padding:5px 12px}
+.ladder span.b{background:#fef3c7; color:#92400e}
+.pgrid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:18px}
+@media(min-width:720px){.pgrid{grid-template-columns:1fr 1fr}}
+.pcard{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 18px 16px; display:flex; flex-direction:column; gap:8px}
+.pcard .ptop{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.pcard .ptag{font-size:.74rem; font-weight:800; letter-spacing:.03em; color:var(--brand); background:var(--brand-soft); border-radius:999px; padding:3px 10px}
+.pcard .pprice{font-weight:800; font-size:.85rem; color:var(--text)}
+.pcard h3{font-size:1.05rem; margin:2px 0 0; letter-spacing:-.01em; line-height:1.35}
+.pcard p{color:var(--muted); font-size:.9rem; margin:0}
+.pcard ul{margin:2px 0 0 16px; color:var(--muted); font-size:.86rem; line-height:1.55}
+.pcard .pacts{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:10px}
+.pbtn{display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-weight:700; font-size:.86rem; border-radius:999px; padding:8px 14px; border:1px solid var(--line); color:var(--text); background:#fff}
+.pbtn.free{background:var(--brand-soft); border-color:transparent; color:var(--brand)}
+.pbtn.paid{background:var(--brand); border-color:transparent; color:#fff}
+.pcard.bundle{border-color:#f59e0b; background:linear-gradient(160deg,#fffbeb,#fff)}
+.pcard.bundle .ptag{background:#fef3c7; color:#92400e}
+.pcard.bundle .pbtn.paid{background:#b45309}
+.savenote{font-size:.82rem; color:#92400e; font-weight:700}
+.shop-foot{font-size:.82rem; color:var(--muted); margin-top:14px}
+.shop-foot a{text-decoration:underline; text-underline-offset:2px}
 </style>
 </head>
 <body>
@@ -96,6 +123,98 @@ footer.site a{text-decoration:underline; text-underline-offset:2px}
         <span class="url">k198km-hue.github.io/ratecheck/</span>
         <span class="go">바로가기 →</span>
       </a>
+    </section>
+
+    <section class="shop" id="shop" aria-label="Ivy Studio 디지털 상품">
+      <p class="kicker">Shop · digital products</p>
+      <h2>프리랜서를 위한 디지털 상품 — 무료로 먼저 써 보고, 필요할 때 유료로</h2>
+      <p class="lead">Gumroad 스토어 <a href="https://krypton756.gumroad.com" target="_blank" rel="noopener"><b>krypton756.gumroad.com</b></a>에서 판매 중입니다. 네 가지 카테고리 모두 <b>무료 라이트($0+)</b>와 <b>유료 풀 킷</b>이 짝을 이뤄, 무료판을 먼저 받아 보고 마음에 들면 유료판·번들로 가면 됩니다.</p>
+      <div class="ladder" aria-label="가격 사다리">
+        <span>$0+ 무료 4종</span>
+        <span>→ $19 유료 3종</span>
+        <span>→ $29 Freelance OS (Notion)</span>
+        <span class="b">→ $49 프리랜스 번들 (정가 $86, 43% 할인)</span>
+      </div>
+
+      <div class="pgrid">
+        <!-- 1. Notion -->
+        <article class="pcard">
+          <div class="ptop"><span class="ptag">① Notion 템플릿</span><span class="pprice">$0+ / $29</span></div>
+          <h3>Freelance OS for Notion — 클라이언트·프로젝트·인보이스·요율표</h3>
+          <p>노션에 5분 만에 불러오는 9-데이터베이스 프리랜서 시스템. 인보이스의 연체일수·잔액은 수식으로 자동 계산됩니다.</p>
+          <ul>
+            <li><b>무료 (Lite, $0+)</b> — Clients · Projects · Tasks 3개 데이터베이스 + 3분 시작 안내</li>
+            <li><b>유료 ($29)</b> — 8개 DB + 제안서·결제·지출·Rate Card(2026 실측 32행) + 10쪽 세팅 가이드 + 수식 치트시트</li>
+          </ul>
+          <div class="pacts">
+            <a class="pbtn free" href="https://krypton756.gumroad.com/l/freelance-os-free" target="_blank" rel="noopener">무료 Lite 받기 ($0+)</a>
+            <a class="pbtn paid" href="https://krypton756.gumroad.com/l/freelance-os" target="_blank" rel="noopener">Freelance OS 보기 ($29)</a>
+          </div>
+        </article>
+
+        <!-- 2. Sheets / Excel -->
+        <article class="pcard">
+          <div class="ptop"><span class="ptag">② Google Sheets · Excel</span><span class="pprice">$0+ / $19</span></div>
+          <h3>Freelance Finance OS — 인보이스·지출·세금·요율 관리 스프레드시트</h3>
+          <p>수식만으로 굴러가는 9탭 워크북(매크로 없음). 엑셀과 구글 시트에서 똑같이 동작합니다.</p>
+          <ul>
+            <li><b>무료 (Income Tracker Lite, $0+)</b> — 수입 기록 + 이번 달·올해·월별 합계</li>
+            <li><b>유료 ($19)</b> — Dashboard · Invoices(자동 연체일) · Expenses · Clients · Tax Set-Aside(분기) · Monthly · Rate Calculator</li>
+          </ul>
+          <div class="pacts">
+            <a class="pbtn free" href="https://krypton756.gumroad.com/l/finance-os-free" target="_blank" rel="noopener">무료 Lite 받기 ($0+)</a>
+            <a class="pbtn paid" href="https://krypton756.gumroad.com/l/finance-os" target="_blank" rel="noopener">Finance OS 보기 ($19)</a>
+          </div>
+        </article>
+
+        <!-- 3. AI prompts -->
+        <article class="pcard">
+          <div class="ptop"><span class="ptag">③ AI 프롬프트 팩</span><span class="pprice">$0+ / $19</span></div>
+          <h3>The Freelance Client Prompt Vault — 고객 응대 AI 프롬프트 60개</h3>
+          <p>“너무 비싸다는데?”, “이것도 그냥 해주는 거죠?”, “입금이 아직…”, 프리랜서가 말문 막히는 순간의 복사·붙여넣기 프롬프트.</p>
+          <ul>
+            <li><b>무료 (10 Free Prompts, $0+)</b> — 9개 장에서 하나씩 고른 10개 샘플 (PDF·Markdown·Notion CSV)</li>
+            <li><b>유료 ($19)</b> — 60개 프롬프트(23쪽 PDF·MD·Notion CSV) — 제안·가격협상·스코프·온보딩·업데이트·미수금·사례·업셀·계약</li>
+          </ul>
+          <div class="pacts">
+            <a class="pbtn free" href="https://krypton756.gumroad.com/l/prompt-vault-free" target="_blank" rel="noopener">무료 10개 받기 ($0+)</a>
+            <a class="pbtn paid" href="https://krypton756.gumroad.com/l/prompt-vault" target="_blank" rel="noopener">Prompt Vault 보기 ($19)</a>
+          </div>
+        </article>
+
+        <!-- 4. Rate data -->
+        <article class="pcard">
+          <div class="ptop"><span class="ptag">④ 요금 벤치마크 데이터</span><span class="pprice">$0+ / $19</span></div>
+          <h3>RateCheck — 2026 프리랜서 요금 벤치마크 (16개 역할 × 5개 지역)</h3>
+          <p>공개 요율 자료 157곳을 모아 인용문까지 검증한 2026년 요금 스냅샷. “얼마 받아야 하지?”에 근거가 생깁니다.</p>
+          <ul>
+            <li><b>무료 (Rate Card, $0+)</b> — 16개 역할 Global·US 중앙값·범위(P25–P75)·표본 수 PDF+CSV + 무료 라이브 조회툴</li>
+            <li><b>유료 ($19)</b> — 80개 벤치마크 · 888개 요율 포인트(인용문+URL) · 10쪽 리포트 · CSV 2종 · Rate-Setting Workbook(Excel)</li>
+          </ul>
+          <div class="pacts">
+            <a class="pbtn free" href="https://krypton756.gumroad.com/l/ratecheck-free" target="_blank" rel="noopener">무료 Rate Card 받기 ($0+)</a>
+            <a class="pbtn paid" href="https://krypton756.gumroad.com/l/ratecheck-pro" target="_blank" rel="noopener">RateCheck Pro 보기 ($19)</a>
+            <a class="pbtn" href="https://k198km-hue.github.io/ratecheck/" target="_blank" rel="noopener">무료 라이브 툴 ↗</a>
+          </div>
+        </article>
+
+        <!-- 5. Bundle -->
+        <article class="pcard bundle">
+          <div class="ptop"><span class="ptag">⑤ 번들 · BEST VALUE</span><span class="pprice"><span class="savenote">정가 $86 → $49 (43% 할인)</span></span></div>
+          <h3>Ivy Studio Freelance Bundle — 위 4개 유료 키트를 한 번에</h3>
+          <p>Freelance OS for Notion($29) + Freelance Finance OS($19) + Prompt Vault($19) + RateCheck Pro($19) = 정가 $86 → <b>$49</b>.</p>
+          <ul>
+            <li>요금은 RateCheck, 일은 Notion OS, 말은 Prompt Vault, 돈은 Finance OS — 하나의 루프로 이어집니다.</li>
+            <li>평생 무료 v1.x 업데이트 · 1인 상업 라이선스 포함</li>
+          </ul>
+          <div class="pacts">
+            <a class="pbtn paid" href="https://krypton756.gumroad.com" target="_blank" rel="noopener">스토어에서 번들 보기 ($49)</a>
+          </div>
+          <p style="font-size:.8rem; color:#92400e; margin:2px 0 0">※ 번들 상품 페이지는 2026-12-30 07:30 KST에 공개됩니다 (Gumroad 일일 상품 등록 한도 해제 직후).</p>
+        </article>
+      </div>
+
+      <p class="shop-foot">모든 상품은 Gumroad 결제·즉시 다운로드 · 영문 상품 · 무료 라이브 체험: <a href="https://k198km-hue.github.io/ratecheck/" target="_blank" rel="noopener">RateCheck</a> · <a href="https://k198km-hue.github.io/rateflow/" target="_blank" rel="noopener">RateFlow</a> · <a href="https://k198km-hue.github.io/trip-weather/" target="_blank" rel="noopener">여행 전 날씨</a></p>
     </section>
   </main>
   <footer class="site">
