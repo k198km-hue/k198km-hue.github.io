@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Finance OS — Try the Live Calculator (Free) | Ivy Studio</title>
+<meta name="description" content="Try Freelance Finance OS before you buy: a live Google Sheets / Excel calculator for freelance tax reserve, net profit, invoices with auto days overdue, monthly summary and hourly rate goal. Free interactive demo — $19 full 9-tab workbook, instant checkout.">
+<meta name="keywords" content="freelance tax calculator, freelance income tracker, self employed tax set aside, invoice tracker spreadsheet, google sheets freelance tracker, excel freelance bookkeeping, rate calculator">
+<meta name="theme-color" content="#3b1d06">
+<link rel="canonical" href="https://k198km-hue.github.io/finance-os/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Freelance Finance OS — Try the Live Calculator (Free)">
+<meta property="og:description" content="Play with the real formulas: tax set-aside by quarter, net profit, auto days overdue and your hourly rate goal — live in your browser. Full 9-tab Google Sheets & Excel workbook $19.">
+<meta property="og:url" content="https://k198km-hue.github.io/finance-os/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Freelance Finance OS — Try the Live Calculator (Free)">
+<meta name="twitter:description" content="A live freelance tax-reserve & net-profit calculator you can try now. Full 9-tab workbook $19 — instant checkout.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2378350f'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='30' font-weight='800' fill='%23fbbf24' text-anchor='middle'%3EIS%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Freelance Finance OS — Google Sheets & Excel Tracker (Invoices, Expenses, Tax, Rates)","description":"9-tab Google Sheets / Excel tracker for freelancers: invoices with auto days overdue, income, expenses, tax set-aside by quarter, clients, monthly summary and a rate calculator. No macros.","offers":{"@type":"Offer","price":"19","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://krypton756.gumroad.com/l/finance-os"},"brand":{"@type":"Brand","name":"Ivy Studio"}}
+</script>
+<style>
+:root{
+  --ink:#1c1408; --muted:#78716c; --line:#e7e2d9; --bg:#faf7f1; --card:#ffffff;
+  --primary:#b45309; --primary-ink:#78350f; --primary-soft:#fef3c7;
+  --green:#15803d; --green-soft:#ecfdf5; --amber:#b45309; --amber-soft:#fffbeb;
+  --red:#b91c1c; --red-soft:#fee2e2; --blue:#1d4ed8; --blue-soft:#dbeafe;
+  --gold:#fbbf24; --gold-soft:#fde68a; --radius:14px; --shadow:0 1px 2px rgba(60,35,5,.06),0 8px 24px rgba(60,35,5,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--primary)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{letter-spacing:-.02em;margin:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- sticky top bar ---------- */
+.topbar{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(60,35,5,.08)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:10px;min-height:58px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800;font-size:16.5px;letter-spacing:-.02em;white-space:nowrap}
+.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#fde68a,#f59e0b);display:flex;align-items:center;justify-content:center;color:#451a03;font-weight:900;font-size:12.5px;flex:none}
+.brand small{font-weight:600;color:var(--muted);font-size:12px;margin-left:2px}
+.top-note{font-size:12.5px;color:var(--muted);font-weight:600;margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.top-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.top-lite{font-size:12.5px;font-weight:700;color:var(--primary);text-decoration:none;padding:8px 10px;border-radius:9px;white-space:nowrap}
+.top-lite:hover{background:var(--primary-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;transition:.15s;line-height:1.2;text-align:center}
+.btn:hover{filter:brightness(1.05)}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.gold{background:linear-gradient(135deg,#fde68a,#f59e0b);color:#451a03;box-shadow:0 4px 14px rgba(180,83,9,.3)}
+.btn.gold:hover{box-shadow:0 6px 18px rgba(180,83,9,.4)}
+.btn.buy{font-size:14.5px;padding:10px 16px;border-radius:11px;white-space:nowrap}
+.btn.secondary{background:#fff;border-color:#d6d3d1;color:#292524}
+.btn.secondary:hover{background:#fafaf9}
+.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.32);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+.btn.big{padding:15px 24px;font-size:16.5px;border-radius:13px}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:9px}
+.btn.block{width:100%}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:#fbbf24;box-shadow:0 0 0 0 rgba(251,191,36,.7);animation:pulse 1.8s infinite;flex:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(251,191,36,.65)}70%{box-shadow:0 0 0 8px rgba(251,191,36,0)}100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(160deg,#2a1502 0%,#5b2c06 55%,#b45309 100%);color:#fff;padding:38px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-150px;top:-190px;width:580px;height:580px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero::after{content:"";position:absolute;left:-130px;bottom:-230px;width:440px;height:440px;border-radius:50%;background:rgba(251,191,36,.1)}
+.hero .wrap{position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:28px;align-items:center}
+@media (max-width:940px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fde68a;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.4);padding:6px 12px;border-radius:999px;margin:0 0 14px}
+.hero h1{font-size:clamp(28px,3.9vw,45px);line-height:1.08;letter-spacing:-.03em;margin:0 0 12px;max-width:720px}
+.hero h1 .hl{color:#fbbf24}
+.hero .lede{font-size:clamp(14.5px,1.5vw,17px);color:#fde68a;max-width:640px;margin:0}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none}
+.chip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fef3c7}
+.hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px 18px 16px;backdrop-filter:blur(4px)}
+.hero-card .hc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.hero-card .hc-top b{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#fde68a}
+.hero-card .hc-price{font-size:26px;font-weight:900;letter-spacing:-.02em}
+.hero-card .hc-price s{font-size:13px;opacity:.7;font-weight:700;margin-left:4px}
+.hero-card ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.hero-card li{display:flex;gap:8px;align-items:flex-start;font-size:13.2px;color:#fef3c7;line-height:1.4}
+.hero-card li i{color:#fbbf24;font-style:normal;font-weight:800;flex:none}
+.hero-card .hc-btns{display:grid;gap:8px}
+.live-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#78350f;background:#fde68a;border-radius:999px;padding:3px 9px;white-space:nowrap}
+
+/* ---------- sheet app ---------- */
+.workspace-top{padding-top:24px}
+.ws-label h2{font-size:clamp(19px,2.4vw,25px);letter-spacing:-.025em}
+.ws-label .hint{font-size:12.8px;color:var(--muted);font-weight:600;margin-top:3px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-top:12px}
+.sheet-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#f5f1e8;border-bottom:1px solid var(--line)}
+.sheet-bar .dots{display:flex;gap:5px}
+.sheet-bar .dots i{width:10px;height:10px;border-radius:50%;background:#d6d3d1;display:block}
+.sheet-bar .stitle{font-size:12.5px;font-weight:700;color:#57534e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet-bar .sright{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.reset-btn{border:1px solid #d6d3d1;background:#fff;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700;color:#57534e}
+.reset-btn:hover{background:#f5f5f4}
+.tabsrow{display:flex;gap:2px;overflow-x:auto;padding:0 10px;background:#f5f1e8;border-bottom:1px solid var(--line);scrollbar-width:none;border-radius:0}
+.tabsrow::-webkit-scrollbar{display:none}
+.stab{flex:0 0 auto;border:0;background:transparent;padding:9px 12px;font-size:13px;font-weight:700;color:#78716c;border-bottom:3px solid transparent;white-space:nowrap}
+.stab:hover{color:var(--primary-ink)}
+.stab.active{color:var(--primary-ink);border-bottom-color:var(--primary);background:#fff}
+.panel{padding:18px 20px 22px;min-width:0}
+@media (max-width:820px){.panel{padding:14px 13px 18px}}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.panel-head h3{font-size:18px;letter-spacing:-.02em}
+.panel-head p{margin:3px 0 0;font-size:12.8px;color:var(--muted);max-width:640px}
+.formula{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#78350f;background:#fef3c7;border:1px solid #fde68a;border-radius:999px;padding:3px 10px;margin:2px 6px 2px 0}
+.formula.blue{color:#1e40af;background:#eff6ff;border-color:#bfdbfe}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:13px;padding:12px 13px;background:#fff}
+.kpi .k{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi .v{font-size:clamp(19px,2.4vw,25px);font-weight:900;letter-spacing:-.02em;color:var(--primary-ink);font-variant-numeric:tabular-nums;line-height:1.15;margin-top:3px}
+.kpi .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+.kpi.warn .v{color:var(--red)}
+.kpi.warn{background:#fff7f7;border-color:#fecaca}
+.kpi.ok .v{color:var(--green)}
+.kpi.gold{background:#fffbeb;border-color:#fde68a}
+.kpi.gold .v{color:#b45309}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+table.t{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+table.t th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:9px 10px;background:#faf8f3;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:8px 10px;border-bottom:1px solid #f1ede4;vertical-align:middle}
+table.t tr:last-child td{border-bottom:0}
+table.t td.r,table.t th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t tr.over td{background:#fff5f5}
+table.t td input.cell{width:92px;border:1px solid #d6d3d1;border-radius:7px;padding:4px 6px;font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums}
+table.t td input.cell:focus,table.t select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.yellow-cell{background:#fffbeb !important;border-color:#fcd34d !important}
+.blue-cell{background:#eff6ff;color:#1e40af;font-weight:700}
+.st{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:800;font-size:11px;white-space:nowrap}
+.paid{background:#d1fae5;color:#065f46}.sent{background:#dbeafe;color:#1e40af}.draft{background:#e2e8f0;color:#475569}.over{background:#fee2e2;color:#b91c1c}
+select.st-select{border:1px solid #d6d3d1;border-radius:8px;padding:3px 6px;font-size:12px;font-weight:700;background:#fffbeb}
+td.days-over{color:var(--red);font-weight:800}
+.mini-note{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.addrow input,.addrow select{border:1px solid #d6d3d1;border-radius:9px;padding:8px 10px;font-size:13px;background:#fffbeb;min-width:0}
+.addrow input{flex:1 1 120px}
+.addrow input::placeholder{color:#a8a29e}
+.empty{font-size:12.5px;color:var(--muted);padding:14px 4px}
+.card{border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:#fff}
+.card h4{font-size:14px;letter-spacing:-.01em}
+.card p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+
+/* tax calculator */
+.calc-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px}
+@media (max-width:820px){.calc-grid{grid-template-columns:minmax(0,1fr)}}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12px;font-weight:700;color:#57534e;margin-bottom:3px}
+.field input[type=number],.field input[type=text],.field select{width:100%;border:1px solid #fcd34d;background:#fffbeb;border-radius:9px;padding:9px 10px;font-size:14px;font-weight:700}
+.range-input{display:flex;align-items:center;gap:10px}
+.range-input input[type=range]{flex:1;accent-color:var(--primary)}
+.range-input b{font-size:15px;font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.bigout{background:linear-gradient(150deg,#2a1502,#78350f);color:#fff;border-radius:16px;padding:18px}
+.bigout .k{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fde68a}
+.bigout .v{font-size:clamp(30px,4vw,42px);font-weight:900;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.bigout .s{font-size:12.5px;color:#fde68a;margin-top:2px}
+.bigout .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.bigout .split div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:10px 12px}
+.bigout .split b{display:block;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}
+.bigout .split span{font-size:11.5px;color:#fde68a}
+.rateout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (max-width:560px){.rateout{grid-template-columns:minmax(0,1fr)}}
+.rateout div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.rateout .k{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rateout .v{font-size:clamp(18px,2.3vw,24px);font-weight:900;color:var(--primary-ink);font-variant-numeric:tabular-nums}
+.rateout .s{font-size:11px;color:var(--muted)}
+.sanity{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px dashed #d6d3d1;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:12.8px;color:#57534e}
+.sanity select{border:1px solid #d6d3d1;border-radius:8px;padding:5px 8px;font-size:12.5px;background:#fff}
+.sanity b{color:var(--primary-ink)}
+
+/* ---------- kit section ---------- */
+.section{padding:38px 0}
+.section-head{text-align:center;max-width:720px;margin:0 auto 20px}
+.section-head .kicker{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin:0 0 6px}
+.section-head h2{font-size:clamp(23px,3.1vw,33px);letter-spacing:-.03em;line-height:1.15}
+.section-head p{color:var(--muted);margin:8px 0 0;font-size:15px}
+.inc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.inc-grid{grid-template-columns:minmax(0,1fr)}}
+.inc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+.inc .ic{width:36px;height:36px;border-radius:10px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:8px}
+.inc h3{font-size:15px;letter-spacing:-.01em}
+.inc p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:22px}
+@media (max-width:760px){.compare{grid-template-columns:minmax(0,1fr)}}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.plan.pro{border:2px solid var(--primary);box-shadow:0 16px 40px rgba(180,83,9,.16);position:relative}
+.plan .tagline{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.plan.pro .tagline{color:var(--primary)}
+.plan .pname{font-size:19px;font-weight:900;letter-spacing:-.02em;margin-top:3px}
+.plan .pnum{font-size:34px;font-weight:900;letter-spacing:-.03em;margin:6px 0 2px}
+.plan .pnum small{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:6px}
+.plan li{display:flex;gap:8px;font-size:13.3px;color:#44403c;line-height:1.4}
+.plan li i{font-style:normal;flex:none;color:var(--green);font-weight:800}
+.plan li.no i{color:#a8a29e}
+.plan li.no{color:#a8a29e}
+.badge-best{position:absolute;top:-11px;right:16px;background:var(--primary);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+.pricebox{background:linear-gradient(155deg,#2a1502 0%,#5b2c06 55%,#b45309 100%);border-radius:20px;color:#fff;padding:28px 26px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:center;position:relative;overflow:hidden;margin-top:26px}
+.pricebox::before{content:"";position:absolute;right:-100px;top:-140px;width:420px;height:420px;border-radius:50%;background:rgba(251,191,36,.14)}
+.pricebox>*{position:relative;z-index:2}
+@media (max-width:820px){.pricebox{grid-template-columns:minmax(0,1fr);padding:22px 18px}}
+.pricebox h3{font-size:clamp(21px,2.7vw,28px);letter-spacing:-.02em;line-height:1.15}
+.pricebox p{color:#fde68a;margin:8px 0 0;font-size:14px}
+.pricebox .plist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:5px}
+.pricebox .plist li{font-size:13px;color:#fef3c7;display:flex;gap:8px}
+.pricebox .plist i{color:#fbbf24;font-style:normal;font-weight:800}
+.buycard{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);border-radius:16px;padding:16px;text-align:center}
+.buycard .bp{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.buycard .bp small{font-size:14px;font-weight:700;opacity:.7}
+.buycard .bs{font-size:12.5px;color:#fde68a;margin:4px 0 12px}
+.buycard .btn{margin-top:8px}
+.buycard .fine{font-size:11.5px;color:#fde68a;margin-top:9px;line-height:1.45}
+
+footer.site{background:#1c1408;color:#a8a29e;padding:26px 0 32px;font-size:12.8px}
+footer.site a{color:#f5f5f4;text-decoration:none}
+footer.site a:hover{text-decoration:underline}
+.foot-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* floating bar */
+.floatbar{position:fixed;left:0;right:0;bottom:0;z-index:80;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -8px 26px rgba(60,35,5,.16);display:none;align-items:center;gap:10px}
+.floatbar .fb-txt{font-size:12px;font-weight:700;color:#44403c;line-height:1.25;flex:1;min-width:0}
+.floatbar .fb-txt b{display:block;font-size:14px;color:var(--ink)}
+.floatbar .btn{flex:none}
+@media (max-width:820px){.floatbar{display:flex}body{padding-bottom:76px}.top-lite{display:none}.top-note{display:none}}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(28,20,8,.62);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modal[hidden]{display:none}
+.modal-card{background:#fff;border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.4);position:relative}
+.modal-head{padding:18px 20px 12px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:sticky;top:0;background:#fff;z-index:2;border-radius:18px 18px 0 0}
+.modal-head .mh-kicker{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--primary)}
+.modal-head h3{font-size:19px;letter-spacing:-.02em;margin-top:2px}
+.modal-close{border:0;background:#f5f5f4;border-radius:50%;width:34px;height:34px;font-size:20px;line-height:1;color:#57534e;flex:none}
+.modal-close:hover{background:#e7e5e4}
+.modal-body{padding:16px 20px 18px}
+.modal-body .mprice{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.modal-body .mprice b{font-size:34px;font-weight:900;letter-spacing:-.03em;color:var(--primary-ink)}
+.modal-body .mprice span{font-size:12.5px;color:var(--muted);font-weight:600}
+.minc{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:7px}
+.minc li{display:flex;gap:9px;font-size:13.5px;line-height:1.4;color:#292524}
+.minc li i{font-style:normal;color:var(--green);font-weight:900;flex:none}
+.msteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0}
+@media (max-width:520px){.msteps{grid-template-columns:minmax(0,1fr)}}
+.mstep{background:#faf8f3;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12px;color:#57534e}
+.mstep b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:2px}
+.mstep i{font-style:normal;font-weight:900;color:var(--primary);margin-right:4px}
+.modal-foot{padding:14px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fbfaf7;border-radius:0 0 18px 18px;display:grid;gap:8px}
+.modal-foot .btn.big{width:100%}
+.modal-foot .or{text-align:center;font-size:12px;color:var(--muted);margin:2px 0}
+.modal-foot .alt{text-align:center;font-size:13px;font-weight:700}
+.modal-foot .fine{text-align:center;font-size:11.5px;color:var(--muted);line-height:1.45}
+.modal-trust{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:2px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);background:#1c1408;color:#fff;padding:11px 18px;border-radius:10px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:120;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://k198km-hue.github.io/"><span class="mark">IS</span>Ivy Studio <small>· Finance OS</small></a>
+    <span class="top-note"><span class="pulse-dot" style="display:inline-block;margin-right:6px"></span>Live calculator — edit the yellow cells, formulas recalculate</span>
+    <div class="top-actions">
+      <a class="top-lite" href="https://krypton756.gumroad.com/l/finance-os-free" target="_blank" rel="noopener">Free Lite ($0+)</a>
+      <button class="btn gold buy js-buy" type="button" id="buyTop" data-cta="topbar">$19 · Buy Full Kit</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow"><span class="pulse-dot"></span> Live calculator · free · no signup</p>
+        <h1>Try <span class="hl">Freelance Finance OS</span> before you buy it.</h1>
+        <p class="lede">Play with the real formulas: change your tax reserve %, edit an invoice, log a payment — and watch net profit, quarterly tax set-aside and your hourly rate goal recalculate instantly. It's the same math as the 9-tab Google Sheets &amp; Excel workbook.</p>
+        <div class="hero-ctas">
+          <a class="btn gold big" href="#calculator">Try the calculator ↓</a>
+          <button class="btn ghost big js-buy" type="button" id="buyHero" data-cta="hero">Buy full kit — $19 →</button>
+        </div>
+        <ul class="chips">
+          <li class="chip">9 tabs · formulas only</li>
+          <li class="chip">Auto days overdue &amp; balance due</li>
+          <li class="chip">Tax set-aside by quarter</li>
+          <li class="chip">Excel + Google Sheets · no macros</li>
+        </ul>
+      </div>
+      <aside class="hero-card" aria-label="Full kit summary">
+        <div class="hc-top"><b>Full kit · $19 one-time</b><span class="live-pill">Sheets + Excel · v1.0</span></div>
+        <div class="hc-price">$19 <s style="font-size:13px;font-weight:700;opacity:.7">one-time</s></div>
+        <ul>
+          <li><i>✓</i> 9 tabs: Dashboard · Invoices · Income · Expenses · Clients · Tax Set-Aside · Monthly · Rate Calculator · Start Here</li>
+          <li><i>✓</i> Invoices: auto Days overdue + Balance due + OVERDUE flag</li>
+          <li><i>✓</i> Tax set-aside by quarter · rate calculator</li>
+          <li><i>✓</i> Sample data included — see every formula working first</li>
+          <li><i>✓</i> No macros · works in Excel and Google Sheets</li>
+        </ul>
+        <div class="hc-btns">
+          <button class="btn gold buy js-buy" type="button" id="buyCard19" data-cta="hero-card">Buy Full Kit — $19 →</button>
+          <span style="font-size:11.5px;color:#fde68a;text-align:center">Instant .xlsx download · lifetime v1.x updates</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="workspace-top wrap" id="calculator">
+  <div class="ws-label">
+    <h2>Live workbook — click a tab, edit the yellow cells</h2>
+    <div class="hint">This is an interactive preview of the real workbook. Try: open <b>Invoices</b> and set INV-0010 to <b>Paid</b> → days overdue, balance and the Dashboard recalculate. Change <b>Tax Set-Aside %</b> → quarterly set-aside updates.</div>
+  </div>
+  <div class="sheet">
+    <div class="sheet-bar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="stitle">Freelance Finance OS v1.0 — sample data (demo)</span>
+      <span class="sright">
+        <span class="live-pill"><span class="pulse-dot"></span> Live demo</span>
+        <button class="reset-btn" type="button" id="resetDemo">↺ Reset demo</button>
+      </span>
+    </div>
+    <div class="tabsrow" id="tabsRow" role="tablist" aria-label="Workbook tabs"></div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </div>
+  <p class="mini-note">Yellow = you type · blue = formula. Demo data only — the $19 workbook arrives as an .xlsx you can open in Excel or upload to Google Sheets. <button type="button" class="js-buy" style="border:0;background:none;padding:0;color:var(--primary);font-weight:700;text-decoration:underline;cursor:pointer">See what's in the $19 workbook →</button></p>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">What's in the full kit</p>
+      <h2>One workbook for invoices, expenses, tax and your rate</h2>
+      <p>9 tabs, formulas only, no macros. Type your numbers in the yellow cells — every total, overdue day and tax amount fills in by itself.</p>
+    </div>
+    <div class="inc-grid">
+      <article class="inc"><div class="ic">📊</div><h3>Dashboard</h3><p>Income this month, expenses, net profit, outstanding, overdue amount + count, tax set aside, invoices paid this month — all live formulas.</p></article>
+      <article class="inc"><div class="ic">🧾</div><h3>Invoices</h3><p>Invoice # · client · issue/due date · amount · Status (Draft → Sent → Paid) · paid date · auto Days overdue · auto Balance due · red OVERDUE flag.</p></article>
+      <article class="inc"><div class="ic">💰</div><h3>Income + Expenses</h3><p>Every payment logged with client, invoice #, category and method. Every cost with 12 category dropdowns and a billable flag.</p></article>
+      <article class="inc"><div class="ic">👥</div><h3>Clients</h3><p>Contact, default rate, status — and Total billed that fills in automatically from your Income rows (SUMIF).</p></article>
+      <article class="inc"><div class="ic">🏦</div><h3>Tax Set-Aside</h3><p>Set your tax + buffer % and see exactly how much of this year's income to keep aside, quarter by quarter.</p></article>
+      <article class="inc"><div class="ic">🎯</div><h3>Monthly + Rate Calculator</h3><p>Jan–Dec income, expenses, net and invoices paid. Turn a take-home goal into hourly, day, project, floor and premium (+25%) rates.</p></article>
+    </div>
+
+    <div class="compare">
+      <article class="plan">
+        <div class="tagline">Free · $0+</div>
+        <div class="pname">Income Tracker Lite</div>
+        <div class="pnum"><small>$</small>0+</div>
+        <ul>
+          <li><i>✓</i> Income tab (200 rows) + Summary tab</li>
+          <li><i>✓</i> This month / this year / month-by-month totals</li>
+          <li><i>✓</i> Start Here tab + colour key</li>
+          <li class="no"><i>–</i> No invoices, expenses or clients tracking</li>
+          <li class="no"><i>–</i> No tax set-aside or rate calculator</li>
+        </ul>
+        <a class="btn secondary block" href="https://krypton756.gumroad.com/l/finance-os-free" target="_blank" rel="noopener">Get the free Lite tracker ($0+) →</a>
+      </article>
+      <article class="plan pro">
+        <span class="badge-best">Full kit</span>
+        <div class="tagline">Paid · one-time</div>
+        <div class="pname">Freelance Finance OS</div>
+        <div class="pnum"><small>$</small>19</div>
+        <ul>
+          <li><i>✓</i> All 9 tabs — Dashboard, Invoices, Income, Expenses, Clients, Tax Set-Aside, Monthly, Rate Calculator, Start Here</li>
+          <li><i>✓</i> Auto Days overdue, Balance due, Total billed, tax quarters</li>
+          <li><i>✓</i> Sample data: 6 clients · 11 invoices · 8 payments · 10 expenses</li>
+          <li><i>✓</i> Prepared to row 500 · no macros · Excel + Google Sheets</li>
+          <li><i>✓</i> Lifetime v1.x updates · personal &amp; commercial use</li>
+        </ul>
+        <button class="btn gold block big js-buy" type="button" id="buyCompare" data-cta="compare">Buy Full Kit — $19 →</button>
+      </article>
+    </div>
+
+    <div class="pricebox" id="pricebox">
+      <div>
+        <h3>Know your tax number before the year ends.</h3>
+        <p>One-time $19. Instant .xlsx download from Gumroad — open it in Excel or upload it to Google Drive → Google Sheets. Replace the sample rows with yours and the whole workbook is yours.</p>
+        <ul class="plist">
+          <li><i>✓</i> 9 tabs · formulas only · prepared to row 500</li>
+          <li><i>✓</i> Dashboard, invoices with auto days overdue, tax quarters, rate calculator</li>
+          <li><i>✓</i> Lifetime free v1.x updates · personal &amp; commercial use</li>
+        </ul>
+      </div>
+      <div class="buycard">
+        <div class="bp">$19 <small>one-time</small></div>
+        <div class="bs">Instant .xlsx · no subscription</div>
+        <button class="btn gold big block js-buy" type="button" id="buyPrice" data-cta="pricebox">Proceed to Checkout — $19 →</button>
+        <div class="fine">Secure checkout on Gumroad · card or PayPal<br>Or <a href="https://krypton756.gumroad.com/l/finance-os?wanted=true" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">skip the guide — instant checkout ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap foot-inner">
+    <div>© 2026 Ivy Studio · Freelance Finance OS v1.0<br><span style="font-size:11.5px">Planning estimate, not tax advice. Live demo is a preview — the deliverable is an .xlsx workbook + START-HERE guide.</span></div>
+    <div class="foot-links">
+      <a href="https://krypton756.gumroad.com/l/finance-os?wanted=true" target="_blank" rel="noopener">Buy Finance OS — $19</a>
+      <a href="https://krypton756.gumroad.com/l/freelance-os" target="_blank" rel="noopener">Freelance OS</a>
+      <a href="https://krypton756.gumroad.com/l/ratecheck-pro" target="_blank" rel="noopener">RateCheck Pro</a>
+      <a href="https://krypton756.gumroad.com/l/ivy-bundle" target="_blank" rel="noopener">All 4 kits — $49</a>
+      <a href="https://krypton756.gumroad.com" target="_blank" rel="noopener">Gumroad store</a>
+    </div>
+  </div>
+</footer>
+
+<div class="floatbar" role="region" aria-label="Buy Finance OS">
+  <div class="fb-txt"><b>Finance OS · $19</b>9-tab workbook · instant download</div>
+  <button class="btn gold buy js-buy" type="button" id="buyFloat" data-cta="floatbar">Buy $19 →</button>
+</div>
+
+<div class="modal" id="guideModal" hidden role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="modal-card" role="document">
+    <div class="modal-head">
+      <div>
+        <div class="mh-kicker">Purchase guide · one-time</div>
+        <h3 id="guideTitle">Freelance Finance OS — $19</h3>
+      </div>
+      <button class="modal-close" type="button" id="guideClose" aria-label="Close purchase guide">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="mprice"><b>$19</b><span>one-time · instant .xlsx download · no subscription</span></div>
+      <ul class="minc">
+        <li><i>✓</i> <span><b>9-tab Google Sheets / Excel workbook</b> — Dashboard, Invoices, Income, Expenses, Clients, Tax Set-Aside, Monthly, Rate Calculator, Start Here</span></li>
+        <li><i>✓</i> <span><b>Invoices that calculate themselves</b> — auto Days overdue, Balance due, red OVERDUE flag (Draft → Sent → Paid)</span></li>
+        <li><i>✓</i> <span><b>Tax set-aside by quarter</b> — type your tax + buffer %, see what to keep aside each quarter</span></li>
+        <li><i>✓</i> <span><b>Rate Calculator</b> — take-home goal → hourly, day, project, floor and premium (+25%) rates</span></li>
+        <li><i>✓</i> <span><b>Sample data included</b> — 6 clients · 11 invoices · 8 payments · 10 expenses so you see every formula working</span></li>
+        <li><i>✓</i> <span><b>No macros, no add-ins</b> — works in Microsoft Excel and Google Sheets · prepared to row 500</span></li>
+        <li><i>✓</i> <span><b>Lifetime v1.x updates</b> · personal &amp; commercial use by the buyer</span></li>
+      </ul>
+      <div class="msteps">
+        <div class="mstep"><b><i>1</i>Click checkout</b>Gumroad's secure checkout opens with Finance OS in the cart.</div>
+        <div class="mstep"><b><i>2</i>Pay once</b>Card or PayPal — $19, one time. Receipt arrives by email.</div>
+        <div class="mstep"><b><i>3</i>Download &amp; open</b>ZIP link on the receipt + email — open the .xlsx in Excel or upload to Google Sheets.</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <a class="btn gold big cta-checkout" id="guideCheckout" href="https://krypton756.gumroad.com/l/finance-os?wanted=true" target="_blank" rel="noopener" data-cta="modal">Proceed to Gumroad Checkout — $19 →</a>
+      <div class="or">or</div>
+      <div class="alt"><a href="https://krypton756.gumroad.com/l/finance-os-free" target="_blank" rel="noopener">Try the free Lite tracker first ($0+) →</a></div>
+      <div class="modal-trust"><span>🔒 Secure checkout on Gumroad</span><span>⚡ Instant delivery</span><span>♾️ Lifetime v1.x updates</span></div>
+      <div class="fine">Live demo data is fictional. Not tax advice — confirm rates for your country. Delivered by Gumroad as an .xlsx + START-HERE file.</div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function usd(n){ return '$' + (Math.round((Number(n)||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function usd0(n){ return '$' + Math.round(Number(n)||0).toLocaleString('en-US'); }
+function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+function toast(msg){ var t=$('#toast'); t.textContent=msg; t.className='show'; clearTimeout(t._t); t._t=setTimeout(function(){t.className='';},2400); }
+function pad2(n){ return String(n).padStart(2,'0'); }
+function iso(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+var NOW = new Date(); NOW.setHours(0,0,0,0);
+var TODAY_ISO = iso(NOW);
+var CUR_YEAR = NOW.getFullYear(), CUR_MONTH = NOW.getMonth(); // 0-based
+function parseISO(s){ if(!s) return null; var p=String(s).split('-'); if(p.length<3) return null; var d=new Date(+p[0], +p[1]-1, +p[2]); return isNaN(d.getTime())?null:d; }
+function daysBetween(a,b){ return Math.round((a-b)/86400000); }
+var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+/* ---------- seed data (same sample rows as the workbook) ---------- */
+var SEED = {
+  income: [
+    {date:'2026-09-12', client:'BrightLabs', desc:'Landing page design & build', amount:4200, inv:'INV-0002', cat:'Web', method:'Bank transfer'},
+    {date:'2026-10-03', client:'Lumen Studio', desc:'Brand identity package + guidelines', amount:3000, inv:'INV-0001', cat:'Design', method:'Bank transfer'},
+    {date:'2026-10-28', client:'Studio K', desc:'Motion graphics pack', amount:1250, inv:'INV-0005', cat:'Motion', method:'Wise'},
+    {date:'2026-11-14', client:'BrightLabs', desc:'Monthly design retainer — Nov', amount:1800, inv:'INV-0006', cat:'Retainer', method:'Bank transfer'},
+    {date:'2026-11-30', client:'Casa Verde', desc:'E-commerce website — 6 pages', amount:5700, inv:'INV-0007', cat:'Web', method:'Bank transfer'},
+    {date:'2026-12-08', client:'Northwind Co.', desc:'Website redesign — 5-day sprint', amount:4377.8, inv:'INV-0004', cat:'Web', method:'PayPal'},
+    {date:'2026-12-19', client:'Rivera Consulting', desc:'Monthly design retainer — Dec', amount:1800, inv:'INV-0008', cat:'Retainer', method:'Bank transfer'},
+    {date:'2026-12-22', client:'BrightLabs', desc:'Landing page A/B test design', amount:1500, inv:'INV-0009', cat:'Design', method:'Bank transfer'}
+  ],
+  expenses: [
+    {date:'2026-09-01', vendor:'Adobe Creative Cloud', cat:'Software', amount:59.99, billable:'No', client:''},
+    {date:'2026-09-10', vendor:'Figma Professional', cat:'Software', amount:15, billable:'No', client:''},
+    {date:'2026-10-01', vendor:'Adobe Creative Cloud', cat:'Software', amount:59.99, billable:'No', client:''},
+    {date:'2026-10-15', vendor:'Stock photo credits', cat:'Stock', amount:40, billable:'Yes', client:'BrightLabs'},
+    {date:'2026-11-01', vendor:'Adobe Creative Cloud', cat:'Software', amount:59.99, billable:'No', client:''},
+    {date:'2026-11-07', vendor:'Cloud storage 2TB', cat:'Software', amount:9.99, billable:'No', client:''},
+    {date:'2026-11-20', vendor:'Coworking day pass x3', cat:'Workspace', amount:45, billable:'No', client:''},
+    {date:'2026-12-01', vendor:'Adobe Creative Cloud', cat:'Software', amount:59.99, billable:'No', client:''},
+    {date:'2026-12-05', vendor:'Business liability insurance (quarter)', cat:'Insurance', amount:87.5, billable:'No', client:''},
+    {date:'2026-12-12', vendor:'Font licence', cat:'Software', amount:29, billable:'No', client:''}
+  ],
+  invoices: [
+    {no:'INV-0001', client:'Lumen Studio', desc:'Brand identity package + guidelines', issue:'2026-09-18', due:'2026-10-02', amount:3000, st:'Paid', paid:'2026-10-03', note:''},
+    {no:'INV-0002', client:'BrightLabs', desc:'Landing page design & build', issue:'2026-09-26', due:'2026-10-10', amount:4200, st:'Paid', paid:'2026-09-12', note:''},
+    {no:'INV-0004', client:'Northwind Co.', desc:'Website redesign — 5-day sprint', issue:'2026-11-18', due:'2026-12-02', amount:4377.8, st:'Paid', paid:'2026-12-08', note:''},
+    {no:'INV-0005', client:'Studio K', desc:'Motion graphics pack', issue:'2026-10-14', due:'2026-10-28', amount:1250, st:'Paid', paid:'2026-10-28', note:''},
+    {no:'INV-0006', client:'BrightLabs', desc:'Monthly design retainer — Nov', issue:'2026-11-01', due:'2026-11-14', amount:1800, st:'Paid', paid:'2026-11-14', note:''},
+    {no:'INV-0007', client:'Casa Verde', desc:'E-commerce website — 6 pages', issue:'2026-11-10', due:'2026-11-30', amount:5700, st:'Paid', paid:'2026-11-30', note:''},
+    {no:'INV-0008', client:'Rivera Consulting', desc:'Monthly design retainer — Dec', issue:'2026-12-01', due:'2026-12-19', amount:1800, st:'Paid', paid:'2026-12-19', note:''},
+    {no:'INV-0009', client:'BrightLabs', desc:'Landing page A/B test design', issue:'2026-12-08', due:'2026-12-22', amount:1500, st:'Paid', paid:'2026-12-22', note:''},
+    {no:'INV-0010', client:'Studio K', desc:'Social media template pack', issue:'2026-12-01', due:'2026-12-15', amount:950, st:'Sent', paid:'', note:'Reminder sent 12-20'},
+    {no:'INV-0011', client:'Casa Verde', desc:'Product page add-on (2 pages)', issue:'2026-12-15', due:'2026-12-29', amount:640, st:'Sent', paid:'', note:''},
+    {no:'INV-0012', client:'Rivera Consulting', desc:'Q1 retainer — draft', issue:'2026-12-28', due:'2027-01-15', amount:1800, st:'Draft', paid:'', note:'Send after Jan 2'}
+  ],
+  clients: [
+    {name:'BrightLabs', contact:'Maya Patel', email:'maya@brightlabs.example', rate:95, st:'Active', note:'Retainer + project work. Pays on time.'},
+    {name:'Lumen Studio', contact:'Priya Sharma', email:'priya@lumen.example', rate:110, st:'Active', note:'Brand projects.'},
+    {name:'Casa Verde', contact:'Elena Rossi', email:'elena@casaverde.example', rate:90, st:'Active', note:'E-commerce. Slow to send content.'},
+    {name:'Northwind Co.', contact:'Jordan Lee', email:'jordan@northwind.example', rate:120, st:'Past', note:'One-off sprint. Follow up in Q1.'},
+    {name:'Studio K', contact:'Noah Kim', email:'noah@studiok.example', rate:85, st:'Active', note:'Motion work. 1 invoice overdue.'},
+    {name:'Rivera Consulting', contact:'Sam Rivera', email:'sam@rivera.example', rate:100, st:'Active', note:'Monthly retainer started Dec.'}
+  ],
+  taxPct: 0.30,
+  rc: {takehome:75000, expenses:12000, tax:0.25, hours:25, weeks:46, days:5, role:'UI/UX Designer|Global', year:2026}
+};
+/* RateCheck Pro benchmarks (subset used for the rate sanity check) */
+var BENCH = [
+  ['UI/UX Designer|Global',57.5,'UI/UX Designer — Global'],['UI/UX Designer|US',75,'UI/UX Designer — US'],
+  ['React Developer|Global',68.5,'React Developer — Global'],['React Developer|US',103,'React Developer — US'],
+  ['Graphic Designer|Global',48.5,'Graphic Designer — Global'],['Graphic Designer|US',62.5,'Graphic Designer — US'],
+  ['Video Editor|Global',45,'Video Editor — Global'],['Video Editor|US',75,'Video Editor — US'],
+  ['Copywriter|Global',60,'Copywriter — Global'],['Copywriter|US',66.2,'Copywriter — US'],
+  ['AI / ML Engineer|Global',118,'AI / ML Engineer — Global'],['AI / ML Engineer|US',125,'AI / ML Engineer — US'],
+  ['Python Developer|Global',61.9,'Python Developer — Global'],['Python Developer|US',97,'Python Developer — US'],
+  ['WordPress Developer|Global',44.5,'WordPress Developer — Global'],['WordPress Developer|US',75,'WordPress Developer — US']
+];
+var S = null;
+function resetState(){ S = JSON.parse(JSON.stringify(SEED)); }
+
+/* ---------- formulas (mirror the workbook) ---------- */
+function daysOverdue(inv){
+  if(!inv.due || inv.st === 'Paid') return '';
+  var d = parseISO(inv.due); if(!d) return '';
+  var diff = daysBetween(NOW, d);
+  return diff > 0 ? diff : 0;
+}
+function balanceDue(inv){ return (inv.st === 'Paid' || inv.st === 'Draft') ? 0 : num(inv.amount); }
+function isOverdue(inv){ return inv.st === 'Sent' && daysOverdue(inv) > 0; }
+function monthKey(isoStr){ return isoStr ? isoStr.slice(0,7) : ''; }
+function inMonth(isoStr, y, m){ return isoStr && isoStr.slice(0,4) === String(y) && (+isoStr.slice(5,7) - 1) === m; }
+function totals(){
+  var incomeAll = S.income.reduce(function(a,p){ return a + num(p.amount); },0);
+  var expAll = S.expenses.reduce(function(a,e){ return a + num(e.amount); },0);
+  var ym = CUR_YEAR + '-' + pad2(CUR_MONTH+1);
+  var incThisMonth = S.income.filter(function(p){ return monthKey(p.date) === ym; }).reduce(function(a,p){ return a + num(p.amount); },0);
+  var expThisMonth = S.expenses.filter(function(e){ return monthKey(e.date) === ym; }).reduce(function(a,e){ return a + num(e.amount); },0);
+  var paidThisMonth = S.invoices.filter(function(i){ return i.paid && monthKey(i.paid) === ym; }).length;
+  var sent = S.invoices.filter(function(i){ return i.st === 'Sent'; });
+  var outstanding = sent.reduce(function(a,i){ return a + balanceDue(i); },0);
+  var overdueList = S.invoices.filter(isOverdue);
+  var overdueAmt = overdueList.reduce(function(a,i){ return a + num(i.amount); },0);
+  var taxSet = incomeAll * S.taxPct;
+  return {incomeAll:incomeAll, expAll:expAll, netAll:incomeAll-expAll, incThisMonth:incThisMonth, expThisMonth:expThisMonth, netThisMonth:incThisMonth-expThisMonth, paidThisMonth:paidThisMonth, outstanding:outstanding, overdueAmt:overdueAmt, overdueCount:overdueList.length, taxSet:taxSet, netAfterTax:incomeAll-taxSet-expAll};
+}
+function rateCalc(){
+  var r = S.rc;
+  var revenue = (r.takehome + r.expenses) / (1 - r.tax);
+  var hoursYear = r.hours * r.weeks;
+  var hourly = hoursYear ? revenue / hoursYear : 0;
+  var floorHourly = hoursYear && (1-r.tax) ? (r.expenses/(1-r.tax))/hoursYear : 0;
+  return {revenue:revenue, hoursYear:hoursYear, floorHourly:floorHourly, day:floorHourly*8, targetHourly:hourly, targetDay:hourly*8, targetProject:hourly*(r.days||0), premium:hourly*1.25, floorProject:floorHourly*(r.days||0), floorDay:floorHourly*8};
+}
+
+/* ---------- tabs ---------- */
+var TABS = [
+  {id:'dashboard', ic:'📊', label:'Dashboard'},
+  {id:'invoices', ic:'🧾', label:'Invoices'},
+  {id:'income', ic:'💰', label:'Income'},
+  {id:'expenses', ic:'💳', label:'Expenses'},
+  {id:'clients', ic:'👥', label:'Clients'},
+  {id:'tax', ic:'🏦', label:'Tax Set-Aside'},
+  {id:'monthly', ic:'🗓️', label:'Monthly'},
+  {id:'rate', ic:'🎯', label:'Rate Calculator'}
+];
+var TAB = 'dashboard';
+
+function renderTabs(){
+  var el = $('#tabsRow');
+  el.innerHTML = TABS.map(function(t){ return '<button class="stab'+(TAB===t.id?' active':'')+'" type="button" role="tab" aria-selected="'+(TAB===t.id)+'" data-tab="'+t.id+'">'+t.ic+' '+esc(t.label)+'</button>'; }).join('');
+  $$('[data-tab]', el).forEach(function(b){ b.addEventListener('click', function(){ TAB = b.getAttribute('data-tab'); renderAll(); }); });
+}
+
+/* ---------- Dashboard ---------- */
+function renderDashboard(){
+  var t = totals();
+  var ymLabel = MONTHS[CUR_MONTH] + ' ' + CUR_YEAR;
+  var h = '';
+  h += '<div class="panel-head"><div><h3>Dashboard — every number is a formula</h3><p>Type your data on the other tabs and this dashboard updates. This month = '+ymLabel+' (today is '+TODAY_ISO+').</p></div><span class="formula">⚡ SUMIFS · COUNTIFS · TODAY()</span></div>';
+  h += '<div class="kpis">';
+  h += '<div class="kpi ok"><div class="k">Income this month</div><div class="v">'+usd(t.incThisMonth)+'</div><div class="s">'+ymLabel+'</div></div>';
+  h += '<div class="kpi"><div class="k">Expenses this month</div><div class="v">'+usd(t.expThisMonth)+'</div><div class="s">'+ymLabel+'</div></div>';
+  h += '<div class="kpi"><div class="k">Net this month</div><div class="v">'+usd(t.netThisMonth)+'</div><div class="s">income − expenses</div></div>';
+  h += '<div class="kpi"><div class="k">Invoices paid this month</div><div class="v">'+t.paidThisMonth+'</div><div class="s">by paid date</div></div>';
+  h += '</div>';
+  h += '<div class="kpis">';
+  h += '<div class="kpi gold"><div class="k">Total income (all time)</div><div class="v">'+usd(t.incomeAll)+'</div><div class="s">'+S.income.length+' payments</div></div>';
+  h += '<div class="kpi"><div class="k">Total expenses (all time)</div><div class="v">'+usd(t.expAll)+'</div><div class="s">'+S.expenses.length+' expense rows</div></div>';
+  h += '<div class="kpi ok"><div class="k">Net profit (all time)</div><div class="v">'+usd(t.netAll)+'</div><div class="s">income − expenses</div></div>';
+  h += '<div class="kpi"><div class="k">Outstanding (sent, unpaid)</div><div class="v">'+usd(t.outstanding)+'</div><div class="s">'+S.invoices.filter(function(i){return i.st==='Sent';}).length+' sent invoice(s)</div></div>';
+  h += '</div>';
+  h += '<div class="kpis">';
+  h += '<div class="kpi '+(t.overdueCount?'warn':'ok')+'"><div class="k">Overdue amount</div><div class="v">'+usd(t.overdueAmt)+'</div><div class="s">'+t.overdueCount+' overdue invoice(s)</div></div>';
+  h += '<div class="kpi warn"><div class="k">Overdue invoices (count)</div><div class="v">'+t.overdueCount+'</div><div class="s">Status = Sent, past due date</div></div>';
+  h += '<div class="kpi gold"><div class="k">Tax set aside (YTD)</div><div class="v">'+usd(t.taxSet)+'</div><div class="s">at '+(S.taxPct*100).toFixed(0)+'% of income</div></div>';
+  h += '<div class="kpi"><div class="k">Net after tax set-aside</div><div class="v">'+usd(t.netAfterTax)+'</div><div class="s">income − tax − expenses</div></div>';
+  h += '</div>';
+  h += '<div class="card"><div class="row"><h4>🚨 Needs attention</h4><span class="st '+(t.overdueCount?'over':'paid')+'">'+(t.overdueCount? t.overdueCount+' overdue' : 'All clear')+'</span></div>';
+  if(t.overdueCount){
+    h += '<p style="margin-top:6px">If overdue &gt; 0 → open the <b>Invoices</b> tab, filter Status = Sent. See Prompt Vault #37–42 for reminder wording.</p>';
+  } else { h += '<p style="margin-top:6px">No overdue invoices. Nicely done.</p>'; }
+  h += '<p class="mini-note">Try it: go to <b>Invoices</b> and set INV-0010 to Paid — overdue drops and last month’s totals change.</p></div>';
+  return h;
+}
+
+/* ---------- Invoices ---------- */
+function nextInvoiceNo(){
+  var max = 0;
+  S.invoices.forEach(function(i){ var m = /^INV-(\d+)/.exec(i.no||''); if(m) max = Math.max(max, +m[1]); });
+  return 'INV-' + String(max+1).padStart(4,'0');
+}
+function renderInvoices(){
+  var rows = S.invoices.map(function(inv, idx){
+    var d = daysOverdue(inv), bd = balanceDue(inv), over = isOverdue(inv);
+    var opts = ['Draft','Sent','Paid'].map(function(s){ return '<option value="'+s+'"'+(inv.st===s?' selected':'')+'>'+s+'</option>'; }).join('');
+    return '<tr class="'+(over?'over':'')+'">'+
+      '<td><b>'+esc(inv.no)+'</b></td><td>'+esc(inv.client)+'</td><td style="min-width:170px">'+esc(inv.desc)+'</td>'+
+      '<td style="white-space:nowrap">'+esc(inv.issue)+'</td><td style="white-space:nowrap">'+esc(inv.due)+'</td>'+
+      '<td class="r"><input class="cell yellow-cell" type="number" step="0.01" data-inv-amount="'+idx+'" value="'+inv.amount+'" aria-label="Amount for '+esc(inv.no)+'"></td>'+
+      '<td><select class="st-select" data-inv-status="'+idx+'" aria-label="Status for '+esc(inv.no)+'">'+opts+'</select></td>'+
+      '<td style="white-space:nowrap">'+esc(inv.paid||'—')+'</td>'+
+      '<td class="r blue-cell '+(over?'days-over':'')+'" data-days="'+idx+'">'+(d===''?'':(d>0? d : 0))+'</td>'+
+      '<td class="r blue-cell" data-balance="'+idx+'">'+usd(bd)+'</td>'+
+      '<td>'+(over?'<span class="st over">OVERDUE</span>':'')+'</td></tr>';
+  }).join('');
+  var t = totals();
+  return '<div class="panel-head"><div><h3>Invoices — every quote and invoice you sent</h3><p>Change <b>Status</b> or type a new <b>Amount</b> (yellow) — Days overdue and Balance due are formulas (blue). Try setting INV-0010 to <b>Paid</b>.</p></div><div><span class="formula blue">Days overdue = TODAY() − Due date</span><span class="formula blue">Balance due = 0 if Paid or Draft</span></div></div>'+
+    '<div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kpi"><div class="k">Outstanding (sent)</div><div class="v">'+usd(t.outstanding)+'</div></div><div class="kpi '+(t.overdueCount?'warn':'ok')+'"><div class="k">Overdue</div><div class="v">'+usd(t.overdueAmt)+'</div><div class="s">'+t.overdueCount+' invoice(s)</div></div><div class="kpi ok"><div class="k">Paid this year</div><div class="v">'+usd(t.incomeAll)+'</div><div class="s">from Income tab</div></div></div>'+
+    '<div class="tbl-wrap"><table class="t" style="min-width:1040px"><thead><tr><th>Invoice #</th><th>Client</th><th>Description</th><th>Issue date</th><th>Due date</th><th class="r">Amount (USD)</th><th>Status</th><th>Paid date</th><th class="r">Days overdue</th><th class="r">Balance due</th><th>Flag</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<div class="addrow"><input id="newInvClient" type="text" placeholder="Client" aria-label="Invoice client"><input id="newInvDesc" type="text" placeholder="Description" aria-label="Invoice description"><input id="newInvAmount" type="number" placeholder="Amount $" aria-label="Invoice amount" style="max-width:120px"><button class="btn primary sm" type="button" id="addInvBtn">+ Add invoice (Sent)</button></div>'+
+    '<p class="mini-note">Draft rows never count as outstanding. New invoices start as Sent with today’s issue date and a 14-day due date.</p>';
+}
+function bindInvoices(){
+  $$('[data-inv-status]').forEach(function(sel){
+    sel.addEventListener('change', function(){
+      var i = +sel.getAttribute('data-inv-status');
+      S.invoices[i].st = sel.value;
+      if(sel.value === 'Paid'){ S.invoices[i].paid = TODAY_ISO; if(!S.invoices[i]._paymentLogged){ S.invoices[i]._paymentLogged = true; } }
+      else { S.invoices[i].paid = ''; }
+      renderAll(); toast(S.invoices[i].no + ' → ' + sel.value + ' — formulas recalculated');
+    });
+  });
+  $$('[data-inv-amount]').forEach(function(inp){
+    inp.addEventListener('change', function(){ var i = +inp.getAttribute('data-inv-amount'); S.invoices[i].amount = num(inp.value); renderAll(); toast('Amount updated — Balance due recalculated'); });
+  });
+  var btn = $('#addInvBtn');
+  if(btn) btn.addEventListener('click', function(){
+    var c = ($('#newInvClient').value||'').trim() || 'New client';
+    var dsc = ($('#newInvDesc').value||'').trim() || 'Project';
+    var a = num($('#newInvAmount').value);
+    if(!a){ toast('Add an amount first'); return; }
+    var due = new Date(NOW); due.setDate(due.getDate() + 14);
+    S.invoices.push({no:nextInvoiceNo(), client:c, desc:dsc, issue:TODAY_ISO, due:iso(due), amount:a, st:'Sent', paid:'', note:'Added in the live demo.'});
+    toast('Invoice added — Days overdue & Balance due are live'); renderAll();
+  });
+}
+
+/* ---------- Income ---------- */
+function renderIncome(){
+  var rows = S.income.map(function(p, idx){
+    return '<tr><td>'+esc(p.date)+'</td><td><b>'+esc(p.client)+'</b></td><td>'+esc(p.desc)+'</td><td>'+esc(p.inv)+'</td><td>'+esc(p.cat)+'</td><td>'+esc(p.method)+'</td><td class="r">'+usd(p.amount)+'</td></tr>';
+  }).join('');
+  var t = totals();
+  return '<div class="panel-head"><div><h3>Income — money received</h3><p>One row per payment. These rows feed the Dashboard, Clients’ Total billed, Tax Set-Aside and Monthly.</p></div><span class="formula">⚡ Total income = '+usd(t.incomeAll)+'</span></div>'+
+    '<div class="tbl-wrap"><table class="t"><thead><tr><th>Date</th><th>Client</th><th>Project / description</th><th>Invoice #</th><th>Category</th><th>Method</th><th class="r">Amount (USD)</th></tr></thead><tbody>'+rows+'<tr><td colspan="6" class="r"><b>Total income</b></td><td class="r"><b>'+usd(t.incomeAll)+'</b></td></tr></tbody></table></div>'+
+    '<div class="addrow"><input id="newIncClient" type="text" placeholder="Client" aria-label="Payment client"><input id="newIncAmount" type="number" placeholder="Amount $" aria-label="Payment amount" style="max-width:120px"><input id="newIncDate" type="date" value="'+TODAY_ISO+'" aria-label="Payment date" style="max-width:150px"><button class="btn primary sm" type="button" id="addIncBtn">+ Add payment</button></div>'+
+    '<p class="mini-note">Try it: add a payment and watch the Dashboard, Tax Set-Aside and Monthly tabs update.</p>';
+}
+function bindIncome(){
+  var btn = $('#addIncBtn');
+  if(btn) btn.addEventListener('click', function(){
+    var c = ($('#newIncClient').value||'').trim() || 'New client';
+    var a = num($('#newIncAmount').value);
+    if(!a){ toast('Add an amount first'); return; }
+    S.income.push({date:($('#newIncDate').value||TODAY_ISO), client:c, desc:'Payment — live demo', amount:a, inv:'', cat:'Design', method:'Bank transfer'});
+    if(!S.clients.some(function(x){ return x.name === c; })) S.clients.push({name:c, contact:'', email:'', rate:'', st:'Active', note:'Added from a payment in the live demo.'});
+    toast('Payment logged — totals updated'); renderAll();
+  });
+}
+
+/* ---------- Expenses ---------- */
+function renderExpenses(){
+  var rows = S.expenses.map(function(e, idx){
+    return '<tr><td>'+esc(e.date)+'</td><td>'+esc(e.vendor)+'</td><td>'+esc(e.cat)+'</td><td class="r">'+usd(e.amount)+'</td><td>'+(e.billable==='Yes'? '<span class="st sent">Billable</span> '+esc(e.client||'') : '<span class="st draft">No</span>')+'</td></tr>';
+  }).join('');
+  var t = totals();
+  return '<div class="panel-head"><div><h3>Expenses — money spent on the business</h3><p>Categories come from a dropdown in the workbook (12 options), and billable costs can be flagged to a client.</p></div><span class="formula">⚡ Total expenses = '+usd(t.expAll)+'</span></div>'+
+    '<div class="tbl-wrap"><table class="t"><thead><tr><th>Date</th><th>Vendor</th><th>Category</th><th class="r">Amount (USD)</th><th>Billable?</th></tr></thead><tbody>'+rows+'<tr><td colspan="3" class="r"><b>Total expenses</b></td><td class="r"><b>'+usd(t.expAll)+'</b></td><td></td></tr></tbody></table></div>'+
+    '<div class="addrow"><input id="newExpVendor" type="text" placeholder="Vendor" aria-label="Expense vendor"><select id="newExpCat" aria-label="Expense category"><option>Software</option><option>Stock</option><option>Workspace</option><option>Insurance</option><option>Equipment</option><option>Marketing</option><option>Travel</option><option>Education</option><option>Contractor</option><option>Bank fees</option><option>Taxes</option><option>Other</option></select><input id="newExpAmount" type="number" placeholder="Amount $" aria-label="Expense amount" style="max-width:120px"><button class="btn primary sm" type="button" id="addExpBtn">+ Add expense</button></div>';
+}
+function bindExpenses(){
+  var btn = $('#addExpBtn');
+  if(btn) btn.addEventListener('click', function(){
+    var v = ($('#newExpVendor').value||'').trim() || 'Vendor';
+    var a = num($('#newExpAmount').value);
+    if(!a){ toast('Add an amount first'); return; }
+    S.expenses.push({date:TODAY_ISO, vendor:v, cat:$('#newExpCat').value, amount:a, billable:'No', client:''});
+    toast('Expense logged — totals updated'); renderAll();
+  });
+}
+
+/* ---------- Clients ---------- */
+function renderClients(){
+  var rows = S.clients.map(function(c, idx){
+    var billed = S.income.filter(function(p){ return p.client === c.name; }).reduce(function(a,p){ return a + num(p.amount); },0);
+    return '<tr><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.contact||'—')+'</td><td>'+esc(c.email||'—')+'</td><td class="r">'+(c.rate? usd0(c.rate)+'/h':'—')+'</td><td><span class="st '+(c.st==='Active'?'paid':'draft')+'">'+esc(c.st)+'</span></td><td class="r blue-cell">'+(billed? usd(billed) : '$0.00')+'</td><td>'+esc(c.note||'')+'</td></tr>';
+  }).join('');
+  return '<div class="panel-head"><div><h3>Clients — who you work with</h3><p>“Total billed (auto)” fills in from the Income tab with a SUMIF formula — the same as the workbook.</p></div><span class="formula blue">Total billed = SUMIF(Income.Client)</span></div>'+
+    '<div class="tbl-wrap"><table class="t"><thead><tr><th>Client</th><th>Contact</th><th>Email</th><th class="r">Default rate</th><th>Status</th><th class="r">Total billed (auto)</th><th>Notes</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<p class="mini-note">Add a payment for a client on the Income tab and watch their Total billed change here.</p>';
+}
+
+/* ---------- Tax Set-Aside ---------- */
+function renderTax(){
+  var t = totals();
+  var q = [[0,0],[0,0],[0,0],[0,0]]; // [income, setAside]
+  S.income.forEach(function(p){
+    var d = parseISO(p.date); if(!d) return;
+    if(d.getFullYear() !== CUR_YEAR) return;
+    var qi = Math.floor(d.getMonth()/3);
+    q[qi][0] += num(p.amount);
+  });
+  q.forEach(function(x){ x[1] = x[0] * S.taxPct; });
+  var pct = Math.round(S.taxPct*100);
+  var rows = q.map(function(x, i){
+    return '<tr><td><b>Q'+(i+1)+'</b></td><td>'+['1/1 – 3/31','4/1 – 6/30','7/1 – 9/30','10/1 – 12/31'][i]+'</td><td class="r">'+usd(x[0])+'</td><td class="r blue-cell">'+usd(x[1])+'</td></tr>';
+  }).join('');
+  return '<div class="panel-head"><div><h3>Tax Set-Aside — keep the tax money before you spend it</h3><p>Type your tax + buffer % in the yellow cell. Everything else is calculated from Income and Expenses ('+CUR_YEAR+').</p></div><span class="formula blue">Set aside = Income × %</span></div>'+
+    '<div class="calc-grid">'+
+      '<div class="card"><div class="field"><label for="taxRange">Tax + buffer to set aside (%)</label><div class="range-input"><input id="taxRange" type="range" min="0" max="60" step="1" value="'+pct+'" aria-label="Tax and buffer percentage"><input id="taxPctInput" type="number" min="0" max="60" step="1" value="'+pct+'" style="width:76px;border:1px solid #fcd34d;background:#fffbeb;border-radius:9px;padding:7px 8px;font-weight:800;text-align:right" aria-label="Tax percent number"><b>%</b></div></div>'+
+      '<div class="field"><label>Income this year (auto)</label><div style="font-size:20px;font-weight:900;color:var(--primary-ink);font-variant-numeric:tabular-nums">'+usd(t.incomeAll)+'</div></div>'+
+      '<div class="field"><label>Expenses this year (auto)</label><div style="font-size:20px;font-weight:900;color:var(--primary-ink);font-variant-numeric:tabular-nums">'+usd(t.expAll)+'</div></div>'+
+      '<p class="mini-note">Every time money lands on the Income tab, move the “set aside” amount to a separate savings account. This is a planning estimate, not tax advice.</p></div>'+
+      '<div><div class="bigout"><div class="k">Set aside so far (auto)</div><div class="v" id="taxSetOut">'+usd(t.taxSet)+'</div><div class="s">'+pct+'% of '+usd(t.incomeAll)+' income this year</div>'+
+      '<div class="split"><div><span>Net after tax set-aside (year)</span><b id="netAfterTaxOut">'+usd(t.netAfterTax)+'</b></div><div><span>Expenses this year</span><b>'+usd(t.expAll)+'</b></div></div></div>'+
+      '<div class="tbl-wrap" style="margin-top:12px"><table class="t" style="min-width:0"><thead><tr><th>Quarter</th><th>Period</th><th class="r">Income</th><th class="r">Set aside</th></tr></thead><tbody>'+rows+'<tr><td colspan="2"><b>Total ('+CUR_YEAR+')</b></td><td class="r"><b>'+usd(t.incomeAll)+'</b></td><td class="r"><b>'+usd(t.taxSet)+'</b></td></tr></tbody></table></div></div>'+
+    '</div>';
+}
+function bindTax(){
+  function setPct(v){
+    v = Math.max(0, Math.min(60, Math.round(num(v))));
+    S.taxPct = v/100;
+    renderAll();
+  }
+  var r = $('#taxRange'), n = $('#taxPctInput');
+  if(r) r.addEventListener('input', function(){ $('#taxPctInput').value = r.value; });
+  if(r) r.addEventListener('change', function(){ setPct(r.value); toast('Tax set-aside recalculated at '+r.value+'%'); });
+  if(n) n.addEventListener('change', function(){ setPct(n.value); toast('Tax set-aside recalculated at '+n.value+'%'); });
+}
+
+/* ---------- Monthly ---------- */
+function renderMonthly(){
+  var y = S.rc.year;
+  var rows = MONTHS.map(function(m, i){
+    var inc = S.income.filter(function(p){ return inMonth(p.date, y, i); }).reduce(function(a,p){ return a+num(p.amount); },0);
+    var exp = S.expenses.filter(function(e){ return inMonth(e.date, y, i); }).reduce(function(a,e){ return a+num(e.amount); },0);
+    var paid = S.invoices.filter(function(v){ return v.paid && inMonth(v.paid, y, i); }).length;
+    return '<tr><td><b>'+m+'</b></td><td class="r">'+usd(inc)+'</td><td class="r">'+usd(exp)+'</td><td class="r blue-cell">'+usd(inc-exp)+'</td><td class="r">'+paid+'</td></tr>';
+  }).join('');
+  var totInc = S.income.filter(function(p){ return (p.date||'').slice(0,4) === String(y); }).reduce(function(a,p){ return a+num(p.amount); },0);
+  var totExp = S.expenses.filter(function(e){ return (e.date||'').slice(0,4) === String(y); }).reduce(function(a,e){ return a+num(e.amount); },0);
+  return '<div class="panel-head"><div><h3>Monthly summary</h3><p>Type the year in the yellow cell — every month fills in from Income, Expenses and Invoices paid dates.</p></div><span class="formula blue">SUMIFS by month · EOMONTH</span></div>'+
+    '<div class="addrow" style="margin:0 0 12px"><label for="monthYear" style="font-size:12.5px;font-weight:700;color:#57534e;align-self:center">Year</label><input id="monthYear" type="number" value="'+y+'" style="max-width:110px;font-weight:800" aria-label="Year"><span style="font-size:12px;color:var(--muted);align-self:center">← type any year</span></div>'+
+    '<div class="tbl-wrap"><table class="t" style="min-width:0"><thead><tr><th>Month</th><th class="r">Income</th><th class="r">Expenses</th><th class="r">Net</th><th class="r">Invoices paid</th></tr></thead><tbody>'+rows+'<tr><td><b>Total</b></td><td class="r"><b>'+usd(totInc)+'</b></td><td class="r"><b>'+usd(totExp)+'</b></td><td class="r"><b>'+usd(totInc-totExp)+'</b></td><td class="r"><b>'+S.invoices.filter(function(v){ return v.paid && v.paid.slice(0,4)===String(y); }).length+'</b></td></tr></tbody></table></div>';
+}
+function bindMonthly(){
+  var inp = $('#monthYear');
+  if(inp) inp.addEventListener('change', function(){ S.rc.year = Math.round(num(inp.value)) || CUR_YEAR; renderAll(); toast('Monthly summary for '+S.rc.year); });
+}
+
+/* ---------- Rate Calculator ---------- */
+function renderRate(){
+  var r = S.rc, o = rateCalc();
+  var bench = null, benchLabel = '';
+  BENCH.forEach(function(b){ if(b[0] === r.role){ bench = b[1]; benchLabel = b[2]; } });
+  if(bench === null){ bench = 57.5; benchLabel = 'UI/UX Designer — Global'; }
+  var diffPct = bench ? Math.round((o.targetHourly - bench)/bench*100) : 0;
+  var vsText = diffPct >= 0 ? ('+'+diffPct+'% above market') : (diffPct+'% below market');
+  return '<div class="panel-head"><div><h3>Rate Calculator — what should you charge?</h3><p>Type in the yellow cells only. Blue results are formulas: turn a take-home income goal into hourly, day, project, floor and premium rates.</p></div><span class="formula blue">Revenue = (take-home + expenses) ÷ (1 − tax)</span></div>'+
+    '<div class="calc-grid">'+
+      '<div class="card">'+
+        '<div class="field"><label for="rcTake">Take-home pay you want / year ($)</label><input id="rcTake" type="number" step="1000" value="'+r.takehome+'"></div>'+
+        '<div class="field"><label for="rcExp">Business expenses / year ($)</label><input id="rcExp" type="number" step="500" value="'+r.expenses+'"></div>'+
+        '<div class="field"><label for="rcTax">Tax + buffer (%)</label><input id="rcTax" type="number" step="1" value="'+Math.round(r.tax*100)+'"></div>'+
+        '<div class="field"><label for="rcHours">Billable hours / week</label><input id="rcHours" type="number" step="1" value="'+r.hours+'"></div>'+
+        '<div class="field"><label for="rcWeeks">Working weeks / year</label><input id="rcWeeks" type="number" step="1" value="'+r.weeks+'"></div>'+
+        '<div class="field" style="margin-bottom:0"><label for="rcDays">Typical project length (days)</label><input id="rcDays" type="number" step="1" value="'+r.days+'"></div>'+
+      '</div>'+
+      '<div><div class="kpi gold" style="margin-bottom:10px"><div class="k">Revenue to bill / year (auto)</div><div class="v" id="rcRevenue">'+usd0(o.revenue)+'</div><div class="s">'+o.hoursYear.toLocaleString()+' billable hours/year</div></div>'+
+      '<div class="rateout">'+
+        '<div><div class="k">Floor — expenses only</div><div class="v" id="rcFloor">'+usd(o.floorHourly)+'</div><div class="s">'+usd(o.floorDay)+'/day · '+usd(o.floorProject)+'/project</div></div>'+
+        '<div><div class="k">Target — your income goal</div><div class="v" id="rcTarget" style="color:var(--primary)">'+usd(o.targetHourly)+'</div><div class="s">'+usd(o.targetDay)+'/day · '+usd(o.targetProject)+'/project</div></div>'+
+        '<div><div class="k">Premium — rush / specialist (+25%)</div><div class="v" id="rcPremium">'+usd(o.premium)+'</div><div class="s">hourly</div></div>'+
+      '</div>'+
+      '<div class="sanity"><span>Sanity check vs real 2026 market benchmark:</span><select id="rcRole" aria-label="Market benchmark role">'+BENCH.map(function(b){ return '<option value="'+esc(b[0])+'"'+(b[0]===r.role?' selected':'')+'>'+esc(b[2])+' — $'+b[1]+'/hr</option>'; }).join('')+'</select>'+
+      '<span id="rcVs" style="font-size:12.8px">Your target <b>'+usd(o.targetHourly)+'/hr</b> vs <b>'+(benchLabel)+' $'+bench+'/hr</b> → <b style="color:'+(diffPct>0?'#15803d':'#b45309')+'">'+vsText+'</b></span></div>'+
+      '<p class="mini-note">Benchmarks come from <a href="https://k198km-hue.github.io/ratecheck/" target="_blank" rel="noopener">RateCheck 2026</a> (RateCheck Pro, 80 benchmarks · 888 rate points).</p></div>'+
+    '</div>';
+}
+function bindRate(){
+  function upd(){
+    S.rc.takehome = num($('#rcTake').value);
+    S.rc.expenses = num($('#rcExp').value);
+    S.rc.tax = Math.max(0, Math.min(0.9, num($('#rcTax').value)/100));
+    S.rc.hours = num($('#rcHours').value);
+    S.rc.weeks = num($('#rcWeeks').value);
+    S.rc.days = num($('#rcDays').value);
+    renderPanel(); bindRate(); // keep same tab
+  }
+  ['#rcTake','#rcExp','#rcTax','#rcHours','#rcWeeks','#rcDays'].forEach(function(sel){
+    var el = $(sel); if(el) el.addEventListener('input', upd);
+  });
+  var rs = $('#rcRole');
+  if(rs) rs.addEventListener('change', function(){ S.rc.role = rs.value; renderPanel(); bindRate(); });
+}
+
+/* ---------- dispatcher ---------- */
+function renderPanel(){
+  var p = $('#panel');
+  if(TAB==='dashboard') p.innerHTML = renderDashboard();
+  else if(TAB==='invoices'){ p.innerHTML = renderInvoices(); bindInvoices(); }
+  else if(TAB==='income'){ p.innerHTML = renderIncome(); bindIncome(); }
+  else if(TAB==='expenses'){ p.innerHTML = renderExpenses(); bindExpenses(); }
+  else if(TAB==='clients') p.innerHTML = renderClients();
+  else if(TAB==='tax'){ p.innerHTML = renderTax(); bindTax(); }
+  else if(TAB==='monthly'){ p.innerHTML = renderMonthly(); bindMonthly(); }
+  else if(TAB==='rate'){ p.innerHTML = renderRate(); bindRate(); }
+}
+function renderAll(){ renderTabs(); renderPanel(); }
+
+/* ---------- modal ---------- */
+var modal = $('#guideModal');
+var lastFocus = null;
+function openGuide(){
+  lastFocus = document.activeElement;
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  setTimeout(function(){ var b = $('#guideClose'); if(b) b.focus(); }, 40);
+}
+function closeGuide(){
+  modal.hidden = true;
+  document.body.style.overflow = '';
+  if(lastFocus && lastFocus.focus){ try{ lastFocus.focus(); }catch(e){} }
+}
+$$('.js-buy').forEach(function(b){ b.addEventListener('click', function(ev){ ev.preventDefault(); openGuide(); }); });
+$('#guideClose').addEventListener('click', closeGuide);
+modal.addEventListener('click', function(ev){ if(ev.target === modal) closeGuide(); });
+document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && !modal.hidden) closeGuide(); });
+$('#guideCheckout').addEventListener('click', function(){ toast('Opening secure Gumroad checkout — $19'); });
+
+resetState();
+renderAll();
+$('#resetDemo').addEventListener('click', function(){ resetState(); renderAll(); toast('Demo reset to the original sample data'); });
+})();
+</script>
+</body>
+</html>
