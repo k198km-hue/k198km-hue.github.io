@@ -1,0 +1,24 @@
+{
+ "fetched_at_kst": "2027-01-01T19:35:40+09:00",
+ "source": "data.go.kr 15000652 국립중앙의료원_전국 자동심장충격기(AED) 정보 조회 서비스 / getAedFullDown",
+ "totalCount": 63718,
+ "pages": 128,
+ "numOfRows": 500,
+ "items_received": 63718,
+ "valid": 63718,
+ "skipped_no_coord": 0,
+ "skipped_duplicate_serial": 0,
+ "coord_valid_ratio": 1.0,
+ "hours_24h_count": 35011,
+ "hours_24h_ratio_of_valid": 0.5495,
+ "hours_variants": {
+  "24h_0000_2359": 58,
+  "24h_0000_2400": 34953,
+  "other": 28691,
+  "none": 16
+ },
+ "hours_missing_or_unknown": 16,
+ "hours_missing_ratio_of_valid": 0.0003,
+ "hours_fields_present": true,
+ "fetch_seconds": 91.6
+}

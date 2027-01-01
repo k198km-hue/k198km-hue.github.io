@@ -1,0 +1,49 @@
+{
+ "week_start": "2026-12-27",
+ "methodology_version": "7.3",
+ "measurement": {
+  "questions_measured": 28,
+  "responses_total": 168,
+  "responses_aed_direct": 0,
+  "responses_cpr": 0,
+  "responses_cardiac_emergency": 0,
+  "unique_entities": 1750
+ },
+ "aed_snapshot": {
+  "fetched_at_kst": "2027-01-01T19:35:40+09:00",
+  "totalCount": 63718,
+  "valid": 63718,
+  "hours_24h_count": 35011,
+  "hours_24h_ratio": 0.5495,
+  "source": "data.go.kr 15000652 getAedFullDown"
+ },
+ "stats": {
+  "places": 300,
+  "in4": 145,
+  "over4": 155,
+  "in4_ratio": 0.4833,
+  "within4_zero": 155,
+  "hours_unknown_nearest": 1,
+  "nearest_not_24h_in4": 90,
+  "median_steps": 506,
+  "max_steps": 154143,
+  "max_km": 88.93,
+  "geocode_no_result": 346,
+  "questions_total_active": 32,
+  "questions_measured": 28,
+  "questions_unmeasured": 4,
+  "themes": 8,
+  "leaf_regions": 118,
+  "broad_regions": 39,
+  "candidates_total": 1678,
+  "candidates_considered": 646
+ },
+ "params": {
+  "walk_detour": 1.3,
+  "stride_m": 0.75,
+  "steps_per_min": 120,
+  "four_min_steps": 480,
+  "four_min_walk_m": 360.0,
+  "four_min_straight_m": 276.9
+ }
+}
