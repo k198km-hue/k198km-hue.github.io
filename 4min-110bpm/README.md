@@ -1,7 +1,8 @@
 # 4분 110박자 — AI가 추천한 그곳, 심정지가 오면 가장 가까운 자동심장충격기까지
 
-> **상태: D2~D4 완료 (2027-01-01).** 전국 AED 63,718건 실수집 · AI 추천 장소 300곳 좌표·최근접 AED 계산 · 정적 사이트 468쪽 전체 빌드 · 자체 전수 검수 통과.
-> 로컬 빌드·검수까지 완결했고 **기존 `0993` 교체 제출과 공개 배포(GitHub Pages)는 아직 하지 않았다**(D5~D7). 지출 0원.
+> **상태: D1~D5 완료 (2027-01-01).** 전국 AED 63,718건 실수집 · AI 추천 장소 300곳 좌표·최근접 AED 계산 · 정적 사이트 468쪽 전체 빌드 · 자체 전수 검수 통과 · **GitHub Pages 공개 배포 완료** · 실브라우저(Chrome) 라이브 검수·스크린샷 6장·폭별 실측 완료.
+> **라이브**: https://k198km-hue.github.io/4min-110bpm/ — **공개 배포본**: https://github.com/k198km-hue/k198km-hue.github.io/tree/main/4min-110bpm ( `site/dist/` 468쪽 + README + LICENSE + `docs/screens/`). 빌드 원본(`site/`·`pipeline/`·`tests/`·`data/`)은 이 작업 폴더 `work/4min-110bpm` 의 로컬 git 저장소에 있다. 지출 0원.
+> **기존 `0993` 교체 제출과 YouTube 업로드는 아직 하지 않는다**(D7, 남진님 검수 후).
 > 대상: GenRank.com 개발·영상 공모전 2027 **개발 트랙** (참가번호 0993, 김남진) · 마감 2027-01-11(월) 23:59 KST.
 
 ## 1. 요약 (3문장)
@@ -60,6 +61,12 @@ AI 6곳이 추천한 국내 산·해변·미술관·공원·관광지 300곳 —
 work/4min-110bpm/
   README.md                      이 문서 (D2~D4 반영)
   docs/DESIGN.md · PAGE_STRUCTURE.md · DATA_PIPELINE.md   D1 설계 골격
+  README.md · LICENSE(MIT) · requirements.txt(pillow·requests) · .gitignore
+  .github/workflows/
+    deploy.yml                   main 푸시 → site/dist 를 GitHub Pages 로 배포 (actions/deploy-pages)
+    weekly.yml                   월요일 00:10 KST(일 15:10 UTC) 주간 자동 갱신: GenRank 수집→감사→AED 전수 재수집→장소 재계산→빌드→검수→커밋
+  docs/screens/                  ①~⑥ 실브라우저 라이브 스크린샷 6장 (1920×945, Chrome)
+  docs/screens.png               위 6장 2×3 합본 (1956×1578)
   site/
     prototype.html               D1 프로토타입 (동결 — 검사 대상)
     assets/style.css · app.js    빌드가 dist/static/ 으로 복사하는 원본 (110bpm·4:00·480걸음·상태 7종·검색)
@@ -186,7 +193,34 @@ python3 tests/check_build.py
 | 빌드 산출물 전수 | **OK** — html 469 · 텍스트파일 478 · 내부링크 10,892개(깨진 링크 0·루트상대 0) · og 468(전부 1200×630·참조 누락 0) · sitemap 468 · 중복 title 0 · 키 노출 0(`grk_`·serviceKey·실제 키 값 스캔) · 그라데이션·이모지 0 · `/p/` 300·`/q/` 28·`/c/` 8·`/r/` 128 | `python3 tests/check_build.py` |
 | 빌드 스크립트 로직 | **OK** — 110박자·4:00·480·탭 475·4분 경과·목표 걸음 도착 안내·상태 7종 문구/동작·검색(국립→국립중앙박물관) | `node tests/build_logic_test.mjs` |
 
-- **실기기(휴대폰) 화면 캡처·폭별 실측표는 D5에 채운다** — 이 샌드박스의 Playwright Chromium은 libnspr4가 없어 실행하지 못했다(`tests/prototype_check.py` 준비만).
+### 9-1. D5 라이브 실브라우저 검수 (2027-01-01, Chrome · 뷰포트 1920×945, 라이브 URL 직접 조회)
+
+| 검사 | 결과 | 근거 |
+|---|---|---|
+| 비로그인 HTTP 응답 | `/` 200 · `/q/` 200 · `/q/{slug}/` 200 · `/p/{slug}/` 200 · `/c/{theme}/` 200 · `/r/{region}/` 200 · `/aed/none/` 200 · `/about/` 200 · `/sitemap.xml` 200(URL 468) · `/robots.txt` 200 · `/static/app.js` · `/og/home.png` 200 | `curl` 실응답 (로그인 없음) |
+| 디렉터리 경로 | `/p/`·`/c/`·`/r/` 는 목록 index 페이지를 만들지 않아 404 — 어느 페이지도 이 경로로 링크하지 않음(깨진 링크 0). 테마는 `/c/{key}/`, 지역은 `/r/{slug}/`, 장소는 `/p/{slug}/` 로만 접근 | `tests/check_build.py` 내부링크 10,892개 |
+| 첫 화면·110박자 | [110박자 시작] → `3:55`·남은 걸음 `480`·박자 `11` 카운트다운, 화면 탭 1회 → `480→479` (DeviceMotion 없는 데스크톱에서 탭 폴백 자동 표시) | `docs/screens/03-running-110bpm.png` |
+| 4분 경과 | `?state=done` → `0:00` · "4분이 지났습니다. 이제는 119가 먼저입니다." · [119 전화 걸기] | `docs/screens/04-done-119.png` |
+| 상태 7종 실동작 | `error`·`slow4`·`slow8`·`empty`·`noaded`·`done`·`denied` 모두 해당 문구 표시 확인 | 라이브 페이지 실조회 |
+| 검색 | 홈 검색창에 `국립` 입력 → 국립중앙박물관(418걸음)·국립현대미술관 서울(408걸음)·국립경주박물관(116걸음) … 4분 초과 장소는 "(4분 초과)" 병기 | 라이브 실동작 |
+| 4분 초과 장소 | `/p/독도/` 154,143걸음·88.93km · `/p/계방산/` 9,308걸음·5.37km — "4분(480걸음) 안에 AED가 없습니다. 가장 가까운 기기는 … — 그때는 119가 먼저입니다." + [119 전화 걸기] | 실응답 HTML |
+| 오류 0 | JS 오류·콘솔 오류 0 (110박자 시작·탭 동작 중 `error`/`unhandledrejection`/`console.error` 훅 기록 0건) · 로드 리소스 4건 모두 HTTP 200 (`style.css`·`app.js`·`places-index.js`·`favicon.svg`, `performance` 응답 상태) | 라이브 실측 |
+| 스크린샷 6장 | ① 홈 `01-home.png` ② 장소 `/p/국립중앙박물관/` `02-place.png` ③ 110박자 동작 `03-running-110bpm.png` ④ 4분 경과 `04-done-119.png` ⑤ 오류 `?state=error` `05-error.png` ⑥ 사각지대 `/aed/none/` `06-aed-none.png` — 2×3 합본 `docs/screens.png` | `docs/screens/` |
+
+### 9-2. 폭별 실측표 (라이브 페이지, 같은 출처 iframe 으로 폭을 바꿔 `scrollWidth` 실측 — 2027-01-01)
+
+| 뷰포트 폭 | clientWidth | 홈 `/` | 장소 `/p/국립중앙박물관/` | `/aed/none/` | `/q/` | 가로 넘침 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 320 | 305 | 305 | 305 | 305 | 305 | **0** (요소 넘침 0) |
+| 360 | 345 | 345 | 345 | 345 | 345 | **0** |
+| 390 (iPhone 14) | 375 | 375 | 375 | 375 | 375 | **0** |
+| 430 | 415 | 415 | 415 | 415 | 415 | **0** |
+| 768 | 753 | 753 | 753 | 753 | 753 | **0** |
+| 1440 | 1425 | 1425 | 1425 | 1425 | 1425 | **0** |
+
+- **D5에서 찾아 고친 결함 1건**: 320·360px 에서 "오류·지연·폴백 화면" 문단의 긴 `<code>?state=error|slow4|…</code>` 가 줄바꿈되지 않아 `scrollWidth` 가 359px 로 넘쳤다(home 320→359, 360→359). `site/assets/style.css` 의 `code` 에 `overflow-wrap:anywhere; word-break:break-word` 를 추가해 재빌드·재배포 후 6폭 전부 넘침 0을 실측 확인했다(수정 커밋 `607f7d5`).
+- 문서 세로 길이(참고): 홈 320→2,995 / 360→2,729 / 390→2,610 / 430→2,371 / 768·1440→2,012px · 장소 320→4,367 / 390→3,847 / 1440→2,983px.
+- **한계(정직)**: 이 샌드박스에는 휴대폰 실기기와 Playwright Chromium(libnspr4 없음)이 없어, 폭별 실측은 원격 Chrome(Windows)에서 라이브 페이지를 같은 출처 iframe 으로 폭만 바꿔 잰 값이다. 스크린샷 6장은 같은 원격 Chrome 의 1920×945 데스크톱 뷰포트 캡처다. 실제 Android·iPhone 에서의 진동·소리·DeviceMotion 걸음 계측은 아직 실기기로 확인하지 않았다.
 
 ## 10. 데이터 출처·한계
 
@@ -210,9 +244,9 @@ python3 tests/check_build.py
 
 ## 12. 다음 단계 (D5~D10) 체크리스트
 
-- [ ] **D5 (디자인 마감·실기기 검증)**: 폭 320·360·390·430·768·1440 실측(`tests/prototype_check.py`/`phone_report.py`) · 390×844 스크린샷 6장(`docs/screens.png`: 첫 화면/장소 결과/110박자/4분 경과/빈 결과/오류) · iPhone Safari 진동 없음→소리·탭 폴백 실기기 확인 · README §9 표 채움.
-- [ ] **D5 (빌드 확인)**: `site/dist` 로컬 `http.server` 로 468쪽 스폿 확인, `?state=` 7종 스크린샷.
-- [ ] **D6 (배포·영상)**: GitHub 저장소 `4min-110bpm` 생성 → `site/dist` 를 Pages 루트로 배포(publish dir `site/dist`) · Actions Secrets `GENRANK_API_KEY`·`DATA_GO_KR_KEY` · `weekly.yml`(월요일 00:10 KST) · 비로그인 200 확인 · 시연 영상 60~80초(첫 화면 110박자 → 장소 → 4분 경과 → `/aed/none/` 사각지대).
+- [x] **D5 (디자인 마감·실측)**: 폭 320·360·390·430·768·1440 라이브 실측(§9-2, 가로 넘침 0) · 스크린샷 6장 `docs/screens/` + `docs/screens.png` 2×3 합본(홈/장소/110박자/4분 경과/오류/사각지대) · `?state=` 7종 실동작 · 검색 `국립`→국립중앙박물관 · JS·콘솔 오류 0 · README §9 표 채움. (Android·iPhone 실기기 진동·소리 확인은 남음)
+- [x] **D5 (배포)**: GitHub Pages 공개 배포 완료 — 라이브 https://k198km-hue.github.io/4min-110bpm/ · 비로그인 200 확인 · `.github/workflows/deploy.yml`(main 푸시 → `site/dist` 배포) · `weekly.yml`(월요일 00:10 KST) 작성.
+- [ ] **D6 (남은 것)**: 별도 저장소 `k198km-hue/4min-110bpm` 는 현재 GitHub 연결에 저장소 생성 권한이 없어 만들지 못했다(생성되면 이 폴더의 로컬 커밋을 그대로 푸시). Actions Secrets `GENRANK_API_KEY`·`DATA_GO_KR_KEY` 등록과 weekly 자동 실행 확인은 그 저장소가 생긴 뒤에 한다. 시연 영상 60~80초(첫 화면 110박자 → 장소 → 4분 경과 → `/aed/none/` 사각지대)는 미제작.
 - [ ] **D7 (1/8)**: 1차 제출(기존 0993 교체) — 남진님 검수 후. 제출물: 배포 URL·저장소·영상·README.
 - [ ] **D8**: 심사평 읽고 보강 → 재제출. **D10 (1/11)**: 최종.
 
