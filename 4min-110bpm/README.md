@@ -1,8 +1,9 @@
 # 4분 110박자 — AI가 추천한 그곳, 심정지가 오면 가장 가까운 자동심장충격기까지
 
 > **상태: D1~D5 완료 (2027-01-01).** 전국 AED 63,718건 실수집 · AI 추천 장소 300곳 좌표·최근접 AED 계산 · 정적 사이트 468쪽 전체 빌드 · 자체 전수 검수 통과 · **GitHub Pages 공개 배포 완료** · 실브라우저(Chrome) 라이브 검수·스크린샷 6장·폭별 실측 완료.
-> **라이브**: https://k198km-hue.github.io/4min-110bpm/ — **공개 배포본**: https://github.com/k198km-hue/k198km-hue.github.io/tree/main/4min-110bpm ( `site/dist/` 468쪽 + README + LICENSE + `docs/screens/`). 빌드 원본(`site/`·`pipeline/`·`tests/`·`data/`)은 이 작업 폴더 `work/4min-110bpm` 의 로컬 git 저장소에 있다. 지출 0원.
-> **기존 `0993` 교체 제출과 YouTube 업로드는 아직 하지 않는다**(D7, 남진님 검수 후).
+> **라이브**: https://k198km-hue.github.io/4min-110bpm/ — **공개 저장소(배포본+빌드 원본)**: https://github.com/k198km-hue/k198km-hue.github.io/tree/main/4min-110bpm (배포본 468쪽은 폴더 루트에, 빌드 원본 `pipeline/`·`tests/`·`site/assets/`·`data/`·`docs/` 도 같은 폴더에 공개). 지출 0원.
+> **시연 영상(2027-01-02)**: https://youtu.be/qNUOJW6Z7EA — 1920×1080 · 25fps · 1:17 · 공개(Public) · 한국어 자막 트랙 · 커스텀 썸네일. 제작 원본은 `demo/`.
+> **GenRank `0993` 교체 제출 완료 (2027-01-02)**: 이 작품으로 교체 제출 → 하루 1회 재심사 대기.
 > 대상: GenRank.com 개발·영상 공모전 2027 **개발 트랙** (참가번호 0993, 김남진) · 마감 2027-01-11(월) 23:59 KST.
 
 ## 1. 요약 (3문장)
@@ -61,6 +62,16 @@ AI 6곳이 추천한 국내 산·해변·미술관·공원·관광지 300곳 —
 work/4min-110bpm/
   README.md                      이 문서 (D2~D4 반영)
   docs/DESIGN.md · PAGE_STRUCTURE.md · DATA_PIPELINE.md   D1 설계 골격
+  demo/                         ★ 2027-01-02 시연 영상 패키지
+    4min-110bpm-demo.mp4        최종 영상 (1920×1080·25fps·1:17·H.264+AAC)
+    4min-110bpm-demo.srt        한국어 자막(14큐, 영상에 번인한 자막과 동일)
+    4min-110bpm-thumb.jpg       YouTube 커스텀 썸네일 1280×720
+    contact_sheet.jpg           주요 장면 12컷 검수 시트
+    evidence/                   YouTube 게시 증빙 스크린샷 3장
+    _src/record.py              라이브 사이트를 Playwright Chromium 으로 실조작·녹화
+    _src/build_video.py         내레이션·110bpm 비트·자막·마무리 카드 합성
+    _src/make_thumbnail.py · make_contact_sheet.py · narration.json · tts/ · mobile/
+    CONTEST_SUBMISSION.md       GenRank 0993 제출 기록(텍스트·URL·시각)
   README.md · LICENSE(MIT) · requirements.txt(pillow·requests) · .gitignore
   .github/workflows/
     deploy.yml                   main 푸시 → site/dist 를 GitHub Pages 로 배포 (actions/deploy-pages)
@@ -246,8 +257,8 @@ python3 tests/check_build.py
 
 - [x] **D5 (디자인 마감·실측)**: 폭 320·360·390·430·768·1440 라이브 실측(§9-2, 가로 넘침 0) · 스크린샷 6장 `docs/screens/` + `docs/screens.png` 2×3 합본(홈/장소/110박자/4분 경과/오류/사각지대) · `?state=` 7종 실동작 · 검색 `국립`→국립중앙박물관 · JS·콘솔 오류 0 · README §9 표 채움. (Android·iPhone 실기기 진동·소리 확인은 남음)
 - [x] **D5 (배포)**: GitHub Pages 공개 배포 완료 — 라이브 https://k198km-hue.github.io/4min-110bpm/ · 비로그인 200 확인 · `.github/workflows/deploy.yml`(main 푸시 → `site/dist` 배포) · `weekly.yml`(월요일 00:10 KST) 작성.
-- [ ] **D6 (남은 것)**: 별도 저장소 `k198km-hue/4min-110bpm` 는 현재 GitHub 연결에 저장소 생성 권한이 없어 만들지 못했다(생성되면 이 폴더의 로컬 커밋을 그대로 푸시). Actions Secrets `GENRANK_API_KEY`·`DATA_GO_KR_KEY` 등록과 weekly 자동 실행 확인은 그 저장소가 생긴 뒤에 한다. 시연 영상 60~80초(첫 화면 110박자 → 장소 → 4분 경과 → `/aed/none/` 사각지대)는 미제작.
-- [ ] **D7 (1/8)**: 1차 제출(기존 0993 교체) — 남진님 검수 후. 제출물: 배포 URL·저장소·영상·README.
+- [x] **D6 (2027-01-02)**: 시연 영상 60~80초 제작·검수 완료 — `demo/4min-110bpm-demo.mp4` (1920×1080·25fps·76.8초) → YouTube 공개 업로드 https://youtu.be/qNUOJW6Z7EA. 빌드 원본(`pipeline/`·`tests/`·`site/assets/`·`data/`)을 공개 저장소 `k198km-hue/k198km-hue.github.io` 의 `4min-110bpm/` 폴더에 함께 공개했다. 별도 저장소 `k198km-hue/4min-110bpm` 는 저장소 생성 권한이 없어 여전히 만들지 못했고, Actions Secrets `GENRANK_API_KEY`·`DATA_GO_KR_KEY` 등록과 weekly 자동 실행 확인은 그 저장소가 생긴 뒤에 한다.
+- [x] **D7 (2027-01-02)**: 기존 `0993` 교체 제출 완료 — 작품 이름·배포 URL·커밋 URL·시연 영상 URL·설명은 `demo/CONTEST_SUBMISSION.md` 에 기록. (남진님 지시 `4번제출` + 영상 공개 범위 확인 후 진행)
 - [ ] **D8**: 심사평 읽고 보강 → 재제출. **D10 (1/11)**: 최종.
 
 ## 13. 만든 과정·도구·라이선스
@@ -255,3 +266,14 @@ python3 tests/check_build.py
 - 조사·설계·프로토타입(D1)·수집·빌드·검수(D2~D4): 2027-01-01, AI 어시스턴트(아이비) + 공개 문서·공공 API 실측. 코드는 생성형 AI 도구의 도움을 받아 작성(제출 시 명시).
 - 데이터 라이선스: GenRank.com 약관 §3(출처 표기), 공공데이터포털 15000652 이용허락 제한 없음, OSM ODbL. 코드 라이선스: MIT(저장소 공개 시).
 - 면책: 응급 시 119 우선. 이 서비스는 설치 위치 참고 정보이며 의학적 조언이 아니다.
+
+
+## 14. 시연 영상 (2027-01-02) — 76.8초 · 1920×1080
+
+- **YouTube (공개)**: https://youtu.be/qNUOJW6Z7EA — 제목 `4분 110박자 — AI가 추천한 300곳, 가장 가까운 AED까지 몇 걸음일까 | 시연 영상` · 1:17 · 1920×1080 · 25fps · H.264+AAC · 한국어 자막 트랙(14큐) · 커스텀 썸네일 · 카테고리 교육 · 아동용 아님. **쇼츠(세로) 아님.**
+- **파일**: `demo/4min-110bpm-demo.mp4` (12.0MB) · `demo/4min-110bpm-demo.srt` · `demo/4min-110bpm-thumb.jpg`(1280×720) · `demo/contact_sheet.jpg`(12컷 검수 시트) · `demo/evidence/`(YouTube 게시 증빙 3장).
+- **만든 방법**: 라이브 사이트를 Playwright Chromium(1920×1080)으로 **실제 클릭·입력·휠 스크롤**하며 녹화(`demo/_src/record.py`, 화면 표시 배율 CSS zoom 1.9 = 1010px 폭 반응형 레이아웃 그대로) → 한국어 내레이션 TTS(ko-kr-assistant-5, 8비트, atempo 1.10) + 110bpm(880Hz) 비트음 + 번인 자막 + 마무리 카드 합성(`demo/_src/build_video.py`, 25fps·H.264·AAC 48kHz).
+- **장면**: 0:00 훅·첫 화면 → 0:06 국립중앙박물관 418걸음·3분 29초 → 0:11 [110박자 시작] 4:00·480걸음·110bpm → 0:19 4분 경과 0:00·119 → 0:23 GenRank 168편 중 AED 0편 → 0:33 전국 AED 63,718건·145/155곳 → 0:41 검색→장소 페이지(AED 3곳·운영시간·GenRank 링크) → 0:48 `/aed/none/` 독도 154,143걸음 → 0:57 `?state=error` 폴백 → 1:02 마무리 카드(468쪽·OG 468장·320~1440px·LIVE URL·출처).
+- **이날 찾아 고친 결함 2건**: ① `?state=error|slow4|slow8|empty|noaded|denied` 안내가 `#state-slot` 맨 끝에 붙어 첫 화면(스크롤 없이)에서는 보이지 않던 문제 → `site/assets/app.js` `applyState()` 가 `#state-slot` 맨 앞에 넣도록 수정(라이브에서 6종 모두 화면 상단 y≈76에 표시 확인). ② 360·390px에서 헤더 브랜드 `4분 110박자` 가 두 줄로 접히던 문제 → `.brand{white-space:nowrap;flex:0 0 auto}`·`.src{min-width:0}` 로 수정(320~1440px 가로 넘침 0 유지, 390px 스크린샷 재확인). 재빌드 후 `check_audit.py`·`check_build.py`·`build_logic_test.mjs`·`prototype_logic_test.mjs` 전부 OK.
+- **검수(실측)**: ffprobe 1920×1080·25fps·76.8s·H.264+AAC 48kHz 스테레오 / 라우드니스 **-15.4 LUFS · peak -1.4 dBFS** / 110bpm 비트음 14회(11.6~18.7s) 스펙트럼 확인 / 최종 영상 음성 **faster-whisper(small) 전사**: 8비트 시작 시각 0.0·6.32·11.80·19.36·22.76·42.76·48.70·63.08초가 타임라인(0.30·6.27·11.87·19.40·23.15·42.45·48.74·63.05)과 ±0.4초 안 일치, 자막 14큐와 대본 일치 / 컨택트 시트 12컷 육안 확인(겹침·잘림·오타 0) / 내레이션·자막 수치는 §2 실측값만 사용(168편 0편, 63,718건, 300곳 145/155, 418걸음 3분 29초, 독도 154,143걸음 88.93km, 468쪽·OG 468장).
+- **정직 고지**: 영상의 조작(클릭·탭·검색·스크롤)은 실제 라이브 사이트에서 일어난 것이고, 4분 경과 화면은 4분을 기다리는 대신 사이트가 제공하는 상태 화면 `?state=done` 으로 보여 주었다. 내레이션은 AI 음성(TTS)이며 화면·코드도 AI 어시스턴트로 작성했다.
