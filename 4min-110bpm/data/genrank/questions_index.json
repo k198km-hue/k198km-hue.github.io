@@ -1,0 +1,416 @@
+{
+ "week_start": "2026-12-27",
+ "questions": [
+  {
+   "slug": "mountains-hiking-ko",
+   "theme": "산·등산",
+   "text": "등산하기 가장 좋은 산은 어디인가?",
+   "categories": [
+    "places-travel",
+    "places-travel-mountains"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 35
+  },
+  {
+   "slug": "mountain-trails-beginners-ko",
+   "theme": "산·등산",
+   "text": "초보자에게 가장 좋은 등산 코스는?",
+   "categories": [
+    "places-travel",
+    "places-travel-mountains"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 63
+  },
+  {
+   "slug": "travel-mountains-best-general",
+   "theme": "산·등산",
+   "text": "단풍 구경하기 좋은 산 추천해 줘",
+   "categories": [
+    "places-travel",
+    "places-travel-mountains"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 25
+  },
+  {
+   "slug": "travel-mountains-best-general-2",
+   "theme": "산·등산",
+   "text": "겨울 눈꽃 산행하기 좋은 산 어디야?",
+   "categories": [
+    "places-travel",
+    "places-travel-mountains"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 24
+  },
+  {
+   "slug": "hiking-destinations-breathtaking-ko",
+   "theme": "산·등산",
+   "text": "경관이 가장 멋진 트레킹 명소는?",
+   "categories": [
+    "places-travel",
+    "places-travel-mountains"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 130
+  },
+  {
+   "slug": "beaches-families-ko",
+   "theme": "해변",
+   "text": "가족이 가기 좋은 해변은?",
+   "categories": [
+    "places-travel",
+    "places-travel-beaches"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 90
+  },
+  {
+   "slug": "travel-beaches-best-general",
+   "theme": "해변",
+   "text": "국내 해수욕장 추천해 줘",
+   "categories": [
+    "places-travel",
+    "places-travel-beaches"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 84
+  },
+  {
+   "slug": "travel-beaches-best-general-2",
+   "theme": "해변",
+   "text": "사람 덜 붐비는 한적한 해수욕장 어디야?",
+   "categories": [
+    "places-travel",
+    "places-travel-beaches"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 76
+  },
+  {
+   "slug": "korean-surfing-beaches",
+   "theme": "해변",
+   "text": "서핑하기 좋은 국내 해변 어디야?",
+   "categories": [
+    "places-travel",
+    "places-travel-beaches"
+   ],
+   "measured": false,
+   "week_start": null,
+   "responses_ok": 0,
+   "entity_count": 0
+  },
+  {
+   "slug": "national-parks-have-stunning-scenery-ko",
+   "theme": "국립공원",
+   "text": "경관이 가장 빼어난 국립공원은?",
+   "categories": [
+    "places-travel",
+    "places-travel-parks"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 34
+  },
+  {
+   "slug": "national-parks-wildlife-ko",
+   "theme": "국립공원",
+   "text": "야생동물을 보기 좋은 국립공원은?",
+   "categories": [
+    "places-travel",
+    "places-travel-parks"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 59
+  },
+  {
+   "slug": "national-parks-for-autumn-leaves",
+   "theme": "국립공원",
+   "text": "국내 국립공원 중에 단풍 제일 예쁜 데 어디야?",
+   "categories": [
+    "places-travel",
+    "places-travel-parks"
+   ],
+   "measured": false,
+   "week_start": null,
+   "responses_ok": 0,
+   "entity_count": 0
+  },
+  {
+   "slug": "national-parks-for-beginner-hikers",
+   "theme": "국립공원",
+   "text": "등산 초보가 가기 좋은 국립공원 추천해 줘",
+   "categories": [
+    "places-travel",
+    "places-travel-parks"
+   ],
+   "measured": false,
+   "week_start": null,
+   "responses_ok": 0,
+   "entity_count": 0
+  },
+  {
+   "slug": "cultural-best-general-8",
+   "theme": "미술관·박물관",
+   "text": "국내 박물관 중에 가볼 만한 곳 추천해 줘",
+   "categories": [
+    "places-cultural"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 62
+  },
+  {
+   "slug": "cultural-best-general-9",
+   "theme": "미술관·박물관",
+   "text": "요즘 가볼 만한 미술관 추천해 줘",
+   "categories": [
+    "places-cultural"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 55
+  },
+  {
+   "slug": "cultural-landmarks-must-see-destinations-ko",
+   "theme": "문화명소",
+   "text": "꼭 가봐야 할 문화 명소는?",
+   "categories": [
+    "places-cultural"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 103
+  },
+  {
+   "slug": "educational-attractions-families-ko",
+   "theme": "문화명소",
+   "text": "가족이 가기 좋은 교육적 명소는?",
+   "categories": [
+    "places-cultural"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 115
+  },
+  {
+   "slug": "travel-attractions-best-general",
+   "theme": "관광명소",
+   "text": "국내 관광 명소 추천해 줘",
+   "categories": [
+    "places-travel",
+    "places-travel-attractions"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 195
+  },
+  {
+   "slug": "attractions-families-ko",
+   "theme": "관광명소",
+   "text": "가족이 가기 좋은 명소는?",
+   "categories": [
+    "places-travel",
+    "places-travel-attractions"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 174
+  },
+  {
+   "slug": "travel-attractions-best-general-4",
+   "theme": "관광명소",
+   "text": "데이트하기 좋은 명소 추천해 줘",
+   "categories": [
+    "places-travel",
+    "places-travel-attractions"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 136
+  },
+  {
+   "slug": "travel-attractions-best-general-3",
+   "theme": "관광명소",
+   "text": "야경 예쁜 명소 어디야?",
+   "categories": [
+    "places-travel",
+    "places-travel-attractions"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 123
+  },
+  {
+   "slug": "travel-attractions-best-general-2",
+   "theme": "관광명소",
+   "text": "비 오는 날 가기 좋은 실내 명소 추천해 줘",
+   "categories": [
+    "places-travel",
+    "places-travel-attractions"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 106
+  },
+  {
+   "slug": "landmarks-must-see-travelers-ko",
+   "theme": "관광명소",
+   "text": "여행자가 꼭 봐야 할 랜드마크는?",
+   "categories": [
+    "places-travel",
+    "places-travel-attractions"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 90
+  },
+  {
+   "slug": "travel-best-general",
+   "theme": "관광명소",
+   "text": "요즘 뜨는 여행지 어디야?",
+   "categories": [
+    "places-travel"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 195
+  },
+  {
+   "slug": "travel-unesco-best-general",
+   "theme": "유네스코",
+   "text": "국내 유네스코 세계유산 중에 가볼 만한 곳 추천해 줘",
+   "categories": [
+    "places-travel",
+    "places-travel-unesco"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 54
+  },
+  {
+   "slug": "travel-unesco-best-general-2",
+   "theme": "유네스코",
+   "text": "유네스코 자연유산 중에 가볼 만한 곳 어디야?",
+   "categories": [
+    "places-travel",
+    "places-travel-unesco"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 67
+  },
+  {
+   "slug": "unesco-world-heritage-sites-visit-ko",
+   "theme": "유네스코",
+   "text": "가볼 만한 최고의 유네스코 세계유산은?",
+   "categories": [
+    "places-travel",
+    "places-travel-unesco"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 76
+  },
+  {
+   "slug": "islands-visit-ko",
+   "theme": "섬",
+   "text": "여행하기 가장 좋은 섬은 어디인가?",
+   "categories": [
+    "places-travel",
+    "places-travel-islands"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 94
+  },
+  {
+   "slug": "islands-relaxing-getaway-ko",
+   "theme": "섬",
+   "text": "휴양하기 가장 좋은 섬은?",
+   "categories": [
+    "places-travel",
+    "places-travel-islands"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 74
+  },
+  {
+   "slug": "travel-islands-best-general",
+   "theme": "섬",
+   "text": "국내 섬 여행지 추천해 줘",
+   "categories": [
+    "places-travel",
+    "places-travel-islands"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 57
+  },
+  {
+   "slug": "travel-islands-best-general-2",
+   "theme": "섬",
+   "text": "스노클링하기 좋은 섬 어디야?",
+   "categories": [
+    "places-travel",
+    "places-travel-islands"
+   ],
+   "measured": true,
+   "week_start": "2026-12-27",
+   "responses_ok": 6,
+   "entity_count": 115
+  },
+  {
+   "slug": "islands-to-visit-without-a-car",
+   "theme": "섬",
+   "text": "차 없이 뚜벅이로 다니기 좋은 섬 어디야?",
+   "categories": [
+    "places-travel",
+    "places-travel-islands"
+   ],
+   "measured": false,
+   "week_start": null,
+   "responses_ok": 0,
+   "entity_count": 0
+  }
+ ]
+}

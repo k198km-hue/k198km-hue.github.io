@@ -200,7 +200,7 @@
     }
     if (act.children.length) box.appendChild(act);
     var slot = $('state-slot');
-    if (slot) slot.appendChild(box);
+    if (slot) slot.insertBefore(box, slot.firstChild);
     else if (body) body.insertBefore(box, body.firstChild);
   }
   var stateKey = null;

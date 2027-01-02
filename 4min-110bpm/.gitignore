@@ -1,0 +1,11 @@
+# local secrets & caches — never commit
+.env
+*.env
+~/.config/
+__pycache__/
+*.pyc
+.DS_Store
+
+# large raw AED collection (regenerate with: python3 pipeline/aed_client.py --fetch)
+data/aed/**
+!data/aed/aed_meta.json

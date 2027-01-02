@@ -1,0 +1,66 @@
+name: Weekly data refresh (Monday 00:10 KST)
+
+on:
+  schedule:
+    - cron: '10 15 * * 0'   # 일요일 15:10 UTC = 월요일 00:10 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Collect GenRank weekly results
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: |
+          python3 pipeline/fetch_genrank.py
+          python3 pipeline/audit.py
+
+      - name: Collect national AED list (data.go.kr 15000652)
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: |
+          python3 pipeline/aed_client.py --check
+          python3 pipeline/aed_client.py --fetch --fresh --rows 500 --sleep 0.3 || true
+          # 중간에 끊겼으면 캐시에서 이어 받는다 (재개 지원)
+          python3 pipeline/aed_client.py --fetch --rows 500 --sleep 0.3
+          python3 pipeline/aed_client.py --stats
+
+      - name: Recompute nearest AED and rebuild static site
+        run: |
+          python3 pipeline/places.py --geocode --max-seconds 240
+          python3 pipeline/places.py --refine --max-seconds 240
+          python3 pipeline/places.py --finalize
+          python3 pipeline/build.py
+
+      - name: Verify build (keys 0, links 0 broken, counts)
+        run: |
+          python3 tests/check_audit.py
+          python3 tests/check_build.py
+
+      - name: Commit refreshed data and site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore: weekly data refresh ($(date -u +%F))"
+            git push
+          fi
