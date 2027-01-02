@@ -1,7 +1,14 @@
 """GenRank API v2 최소 클라이언트 — 빌드 타임 전용.
 
-- 키는 환경변수 GENRANK_API_KEY 또는 ~/.config/genrank.env 에서만 읽고 절대 출력/저장하지 않는다.
+- 모든 요청은 https://www.genrank.com/api/v2 아래로 나간다 (아래 BASE).
+  예) GET https://www.genrank.com/api/v2/runs?language=ko&weeks=3
+      GET https://www.genrank.com/api/v2/categories?language=ko&limit=1000
+      GET https://www.genrank.com/api/v2/categories/{key}/questions?language=ko&limit=200
+      GET https://www.genrank.com/api/v2/questions/results?language=ko&slugs=<질문 slug 32개>
+  헤더: Authorization: Bearer $GENRANK_API_KEY — 키는 환경변수 GENRANK_API_KEY 또는
+  ~/.config/genrank.env 에서만 읽고 절대 출력/저장하지 않는다.
 - 응답은 해시 캐시(data/genrank_raw/<sha1>.json)에 남겨 반복 호출로 한도를 쓰지 않는다.
+- 실제 응답 발췌: data/genrank_api_sample.json (week_start 2026-12-27 · methodology 7.3)
 """
 from __future__ import annotations
 
@@ -63,7 +70,8 @@ class GenRankClient:
             gap = self.last + self.min_interval - time.time()
             if gap > 0:
                 time.sleep(gap)
-            r = self.s.get(BASE + path, params=params, timeout=45)
+            url = BASE + path  # 예: https://www.genrank.com/api/v2/questions/results
+            r = self.s.get(url, params=params, timeout=45)
             self.last = time.time()
             self.state["last_call"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
             for hk, sk in (

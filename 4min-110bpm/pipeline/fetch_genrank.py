@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """GenRank API v2에서 '4분 110박자'가 쓰는 국내 장소 질문 32개의 이번 주 결과를 수집·캐시한다.
 
+호출하는 GenRank.com API v2 엔드포인트 (모두 GET, Authorization: Bearer $GENRANK_API_KEY):
+  https://www.genrank.com/api/v2/runs?language=ko&weeks=3
+  https://www.genrank.com/api/v2/categories?language=ko&limit=1000
+  https://www.genrank.com/api/v2/categories/{key}/questions?language=ko&limit=200
+  https://www.genrank.com/api/v2/questions/results?language=ko&slugs=<질문 slug 32개>
+실제 응답 발췌: data/genrank_api_sample.json · 전체 응답 캐시: data/genrank_raw/*.json → data/genrank/2026-12-27/questions_results.json
+
 실행: python3 pipeline/fetch_genrank.py        # 이미 받은 응답은 캐시에서 읽어 한도를 쓰지 않는다
 한도: /questions/results 는 반환 질문 수만큼 일·월 한도 차감(32문=32건). 일요일(KST)은 기본 한도(분 10·일 100)로 내려가므로 주간 수집은 월~토에.
 """
@@ -24,15 +31,15 @@ CATEGORY_KEYS = [
 
 def main():
     c = GenRankClient()
-    runs = c.get("/runs", {"weeks": 3})
+    runs = c.get("/runs", {"weeks": 3})  # GET https://www.genrank.com/api/v2/runs?language=ko&weeks=3
     completed = [r for r in runs.get("runs", []) if r.get("status") == "completed"]
     week = max(r["week_start"] for r in completed) if completed else None
     print("week_start(completed):", week)
-    cats = c.get("/categories", {"limit": 1000})
+    cats = c.get("/categories", {"limit": 1000})  # GET https://www.genrank.com/api/v2/categories?language=ko&limit=1000
     print("categories total:", cats.get("total"))
     qmeta = {}
     for key in CATEGORY_KEYS:
-        d = c.get(f"/categories/{key}/questions", {"limit": 200})
+        d = c.get(f"/categories/{key}/questions", {"limit": 200})  # GET https://www.genrank.com/api/v2/categories/{key}/questions?language=ko&limit=200
         for q in d.get("questions") or []:
             if q.get("status") == "active":
                 qmeta.setdefault(q["slug"], {"slug": q["slug"], "text": q.get("text"), "categories": []})
@@ -43,7 +50,7 @@ def main():
     results = {}
     slugs = list(DOMESTIC_SLUGS)
     for i in range(0, len(slugs), 50):
-        d = c.get("/questions/results", {"slugs": ",".join(slugs[i:i + 50])})
+        d = c.get("/questions/results", {"slugs": ",".join(slugs[i:i + 50])})  # GET https://www.genrank.com/api/v2/questions/results?language=ko&slugs=...
         for r in d.get("results", []):
             results[r["question"]["slug"]] = r
         for s in d.get("missing", []) or []:

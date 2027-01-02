@@ -232,6 +232,37 @@
     });
   }
 
+  // ---- 저장한 장소 (localStorage, 이 기기에만)
+  var savedUl = $('saved-list'), savedSec = $('saved');
+  function renderSaved() {
+    if (!savedUl || !window.__PLACES__) return;
+    while (savedUl.firstChild) savedUl.removeChild(savedUl.firstChild);
+    var saved = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('4min110:') === 0 && k.length > 8 && localStorage.getItem(k)) {
+          var sl = k.slice(8);
+          for (var j = 0; j < window.__PLACES__.length; j++) {
+            if (window.__PLACES__[j][1] === sl) { saved.push(window.__PLACES__[j]); break; }
+          }
+        }
+      }
+    } catch (e) {}
+    if (!saved.length) { if (savedSec) savedSec.hidden = true; return; }
+    saved.sort(function (a, b) { return (a[3] === b[3]) ? 0 : (a[3] ? -1 : 1); });
+    saved.forEach(function (p) {
+      var li = el('li');
+      var a = el('a', '', p[0]);
+      a.href = rootPrefix + 'p/' + encodeURIComponent(p[1]) + '/';
+      li.appendChild(a);
+      li.appendChild(document.createTextNode(' — ' + (p[3] ? p[2] + '걸음' : '가장 가까운 AED ' + p[2] + '걸음(4분 초과)')));
+      savedUl.appendChild(li);
+    });
+    if (savedSec) savedSec.hidden = false;
+  }
+  renderSaved();
+
   // ---- 링크 복사·저장
   var copyBtn = $('copy-link');
   if (copyBtn) {
@@ -246,7 +277,7 @@
     var key = '4min110:' + (body ? body.getAttribute('data-place') || '' : '');
     try { if (window.localStorage && localStorage.getItem(key)) saveBtn.textContent = '저장됨'; } catch (e) {}
     saveBtn.addEventListener('click', function () {
-      try { localStorage.setItem(key, '1'); saveBtn.textContent = '저장됨'; } catch (e) {}
+      try { localStorage.setItem(key, '1'); saveBtn.textContent = '저장됨'; renderSaved(); } catch (e) {}
     });
   }
 })();

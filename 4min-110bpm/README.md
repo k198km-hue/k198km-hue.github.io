@@ -6,6 +6,56 @@
 > **GenRank `0993` 교체 제출 완료 (2027-01-02)**: 이 작품으로 교체 제출 → 하루 1회 재심사 대기.
 > 대상: GenRank.com 개발·영상 공모전 2027 **개발 트랙** (참가번호 0993, 김남진) · 마감 2027-01-11(월) 23:59 KST.
 
+## 0. 빠른 확인 — 심사위원용 (2027-01-02 재제출 기준)
+
+**라이브** https://k198km-hue.github.io/4min-110bpm/ · **시연 영상(1:16, 공개)** https://youtu.be/qNUOJW6Z7EA · **이 폴더** `4min-110bpm/` (공개 저장소 `k198km-hue/k198km-hue.github.io` 안)
+
+### 0-1. GenRank.com API를 어디서 어떻게 부르는가
+- **베이스 URL**: `https://www.genrank.com/api/v2` — `pipeline/gr_client.py` `BASE = "https://www.genrank.com/api/v2"`, `GenRankClient.get(path)` 가 `requests.Session.get(BASE + path, params=…)` 로 호출. 인증 헤더 `Authorization: Bearer $GENRANK_API_KEY`(키는 환경변수/`~/.config/genrank.env` 에서만 읽고 저장소·화면·영상에 없음).
+- **호출하는 엔드포인트 4개** (`pipeline/fetch_genrank.py`, 빌드 타임에 실행 — 방문자 브라우저는 외부 API를 부르지 않음):
+
+| 엔드포인트 | 쓰는 곳 |
+|---|---|
+| `GET https://www.genrank.com/api/v2/runs?language=ko&weeks=3` | 측정 주 확정 (`status=completed`, `week_start=2026-12-27`) |
+| `GET https://www.genrank.com/api/v2/categories?language=ko&limit=1000` | 카테고리 목록 |
+| `GET https://www.genrank.com/api/v2/categories/{key}/questions?language=ko&limit=200` | 질문 메타·slug 32개 (8개 카테고리 키) |
+| `GET https://www.genrank.com/api/v2/questions/results?language=ko&slugs=<질문 slug 32개>` | AI 6곳 원문 답 168편·엔티티 1,750개 → 감사·장소 선정 |
+
+- **실제 API 응답 발췌(비밀값 없음)**: `data/genrank_api_sample.json` — `sample_request.url = https://www.genrank.com/api/v2/questions/results`, `sample_response_meta.week_start = "2026-12-27"`, `methodology_version = "7.3"`, `generated_at = "2027-01-01T09:30:46.018Z"`, 모델 6곳, `response_text` 원문 일부.
+- **감사 결과 원문**: `data/genrank_real_audit.json` (질문 28·답 168·AED 0편·엔티티 1,750) · `data/genrank/questions_index.json`(질문 32개 메타) · `data/genrank_raw/`(응답 캐시 13파일, 로컬).
+- **화면의 사용처**: 첫 화면 finding 상자 "AI 답 168편 중 AED 언급 0편"(문구 옆 `GenRank 질문 원문`·`GenRank 엔티티` 링크), `#gap` "145곳/155곳"(GenRank 카테고리 places-travel·places-cultural·질문 링크), 머리말 `GenRank 2026-12-27 주 측정 · 출처 GenRank.com`, 장소 300쪽마다 `GenRank 엔티티 {이름}`·`GenRank 질문` 원문 링크, 질문 28쪽·테마 8쪽·지역 128쪽에도 원문 링크.
+
+### 0-2. 상태 화면 7종 — 주소로 바로 확인 (같은 페이지가 실제로 상태를 바꾼다)
+`https://k198km-hue.github.io/4min-110bpm/?state=error` (AED 목록 실패 → 화면 맨 위 "AED 목록을 받지 못했습니다. 지금은 119에 신고가 먼저입니다." + 마지막 성공 자료 2027-01-01 + [다시 받기]) ·
+`?state=slow4` ("기기 목록을 불러오는 중입니다.") · `?state=slow8` ("연결이 느립니다. 저장한 목록으로 보여 드립니다.") · `?state=empty` ("이번 주 AI가 추천한 이 지역의 장소가 없습니다.") · `?state=noaded` ("4분(480걸음) 안에 AED가 없습니다. 가장 가까운 기기는 …km — 그때는 119가 먼저입니다." + [119 전화 걸기]) · `?state=done` (0:00 · "4분이 지났습니다. 이제는 119가 먼저입니다." + [119 전화 걸기]) · `?state=denied` ("위치를 켜지 않아도 장소 이름으로 찾을 수 있습니다.").
+동작 코드 `site/assets/app.js` `applyState()` — `#state-slot` 맨 앞에 안내를 넣는다(스크롤 없이 첫 화면에 보임). 테스트 `tests/build_logic_test.mjs` 가 7종 문구·동작을 실행 검사한다.
+
+### 0-3. 휴대폰·화면 폭 실측 (2027-01-02 재측정)
+| 폭(px) | 320 | 360 | 390 | 430 | 768 | 1440 |
+|---|---|---|---|---|---|---|
+| 가로 넘침(scrollWidth−clientWidth) | 0 | 0 | 0 | 0 | 0 | 0 |
+- 실브라우저 캡처: `docs/screens/` 6장(1920×945) · `demo/_src/mobile/m_home.png`·`m_running.png`·`m_place.png`(390×844, iPhone 크기) · `demo/contact_sheet.jpg`(휴대폰 3대 목업 포함 12컷).
+- 360~390px에서 헤더 브랜드가 두 줄로 접히던 문제를 `white-space:nowrap` 로 고쳐 390px 헤더가 한 줄로 보인다(2027-01-02).
+
+### 0-4. 다시 찾아올 이유 — 저장한 장소 (localStorage)
+첫 화면·장소 300쪽의 **[저장]** 버튼을 누르면 이 기기의 `localStorage`(`4min110:{장소}`)에만 남고, 첫 화면 **"저장한 장소"** 섹션에 걸음 수와 함께 다시 나타난다(서버 전송 없음). `site/assets/app.js` `renderSaved()`. 실제 동작: 장소 페이지에서 [저장] → 첫 화면에 `국립중앙박물관 — 418걸음`, `독도 — 가장 가까운 AED 154143걸음(4분 초과)` 표시 확인.
+
+### 0-5. 실행 방법 (재현)
+```bash
+pip install -r requirements.txt     # pillow, requests
+export GENRANK_API_KEY=…            # GenRank.com API 키 (저장소에 없음)
+export DATA_GO_KR_KEY=…             # data.go.kr 15000652 일반 인증키 (저장소에 없음)
+python3 pipeline/fetch_genrank.py && python3 pipeline/audit.py   # GenRank API → 감사(168편 0편)
+python3 pipeline/aed_client.py --fetch --rows 500 --sleep 0.3    # 전국 AED 63,718건 (128페이지)
+python3 pipeline/places.py --geocode && python3 pipeline/places.py --refine && python3 pipeline/places.py --finalize
+python3 pipeline/build.py           # 정적 468쪽 + OG 468장 → site/dist/
+python3 tests/check_build.py && python3 tests/check_audit.py
+node tests/build_logic_test.mjs && node tests/prototype_logic_test.mjs
+python3 -m http.server 8000 --directory site/dist   # http://localhost:8000/ , /?state=error
+```
+
+---
+
 ## 1. 요약 (3문장)
 
 AI 6곳이 추천한 국내 산·해변·미술관·공원·관광지 300곳 — 그곳에서 누군가 쓰러지면 4분(480걸음) 안에 뛰어갈 자동심장충격기(AED)는 어느 쪽에 있고, 나는 몇 걸음인가.
@@ -259,6 +309,7 @@ python3 tests/check_build.py
 - [x] **D5 (배포)**: GitHub Pages 공개 배포 완료 — 라이브 https://k198km-hue.github.io/4min-110bpm/ · 비로그인 200 확인 · `.github/workflows/deploy.yml`(main 푸시 → `site/dist` 배포) · `weekly.yml`(월요일 00:10 KST) 작성.
 - [x] **D6 (2027-01-02)**: 시연 영상 60~80초 제작·검수 완료 — `demo/4min-110bpm-demo.mp4` (1920×1080·25fps·76.8초) → YouTube 공개 업로드 https://youtu.be/qNUOJW6Z7EA. 빌드 원본(`pipeline/`·`tests/`·`site/assets/`·`data/`)을 공개 저장소 `k198km-hue/k198km-hue.github.io` 의 `4min-110bpm/` 폴더에 함께 공개했다. 별도 저장소 `k198km-hue/4min-110bpm` 는 저장소 생성 권한이 없어 여전히 만들지 못했고, Actions Secrets `GENRANK_API_KEY`·`DATA_GO_KR_KEY` 등록과 weekly 자동 실행 확인은 그 저장소가 생긴 뒤에 한다.
 - [x] **D7 (2027-01-02)**: 기존 `0993` 교체 제출 완료 — 작품 이름·배포 URL·커밋 URL·시연 영상 URL·설명은 `demo/CONTEST_SUBMISSION.md` 에 기록. (남진님 지시 `4번제출` + 영상 공개 범위 확인 후 진행)
+- [x] **D7-b (2027-01-02 재제출)**: 1차 교체 제출(커밋 `c8b79e6`)은 60.7/80점이었으나 AI 심사위원이 «GenRank.com API 사용» 증거를 못 찾아 예선 통과하지 못함 → 허브 루트 README(작품 전용 안내) · `data/genrank_api_sample.json` · API 전체 URL 코드 명시 · 홈 GenRank 링크 보강 · 저장한 장소(localStorage) 추가 후 같은 날 재제출 → 2027-01-03 00:00 KST 재심사.
 - [ ] **D8**: 심사평 읽고 보강 → 재제출. **D10 (1/11)**: 최종.
 
 ## 13. 만든 과정·도구·라이선스

@@ -220,11 +220,11 @@ class Site:
         ]
         header = (
             f'<header class="site"><a class="brand" href="{prefix if prefix else "./"}">{HEAD_SVG}<span>4분 110박자</span></a>'
-            f'<div class="src">GenRank {esc(self.week)} 주 측정 · 출처 GenRank.com<br>국립중앙의료원 AED {esc(self.aed_date)} · <a href="{rel(prefix, "about/")}">계산 방법</a></div></header>'
+            f'<div class="src">GenRank {esc(self.week)} 주 측정 · 출처 <a href="https://www.genrank.com/ko-kr/" target="_blank" rel="noopener">GenRank.com</a><br>국립중앙의료원 AED {esc(self.aed_date)} · <a href="{rel(prefix, "about/")}">계산 방법</a></div></header>'
         )
         footer = (
             '<footer>'
-            f'<p>출처: GenRank.com (AI가 답한 횟수·순위 사실이며 품질 평가·추천·보증이 아닙니다). '
+            f'<p>출처: GenRank.com (AI가 답한 횟수·순위 사실이며 품질 평가·추천·보증이 아닙니다. <a href="https://www.genrank.com/ko-kr/" target="_blank" rel="noopener">GenRank.com 열기</a>). '
             f'AED 위치·운영시간: 국립중앙의료원 전국 자동심장충격기(AED) 정보(data.go.kr 15000652) — <b>참고용이며 실제 운영과 다를 수 있습니다</b>. '
             '지도 좌표 © OpenStreetMap contributors (Nominatim, ODbL).</p>'
             '<p>응급 시 119 우선. 이 화면은 설치 위치 참고 정보이며 의학적 조언이 아닙니다.</p>'
@@ -379,7 +379,7 @@ class Site:
 <div class="bigsteps"><span class="num" id="stepsBig">{st}</span><span class="unit">걸음</span></div>
 <p class="small">가장 가까운 AED까지 · 약 {esc(self.fmt_min(st))} · {esc(near["org"])} · {esc(self.short_hours(near))} · 우회 보정 1.3 · 보폭 0.75m</p>
 {warn}
-<div class="finding"><b>AI 답 {meas["responses_total"]}편 중 AED 언급 {meas["responses_aed_direct"]}편</b><br>GenRank {esc(self.week)} 주 측정: 국내 장소 추천 질문 {meas["questions_measured"]}개에 대한 AI 답 {meas["responses_total"]}편 중 AED(자동심장충격기·제세동기)를 말한 답 {meas["responses_aed_direct"]}편, 심폐소생술 {meas["responses_cpr"]}편, '응급'·'심장'·'119'·'병원'도 0편. <a class="link" href="{rel(prefix, "about/")}">계산 근거</a></div>
+<div class="finding"><b>AI 답 {meas["responses_total"]}편 중 AED 언급 {meas["responses_aed_direct"]}편</b><br>GenRank {esc(self.week)} 주 측정: 국내 장소 추천 질문 {meas["questions_measured"]}개에 대한 AI 답 {meas["responses_total"]}편 중 AED(자동심장충격기·제세동기)를 말한 답 {meas["responses_aed_direct"]}편, 심폐소생술 {meas["responses_cpr"]}편, '응급'·'심장'·'119'·'병원'도 0편. <a class="link" href="{rel(prefix, "about/")}">계산 근거</a> · <a class="link" href="{genrank_q(q1) if q1 else "#"}" target="_blank" rel="noopener">GenRank 질문 원문</a> · <a class="link" href="{genrank_e(p["slug"])}" target="_blank" rel="noopener">GenRank 엔티티 {esc(p["name"])}</a></div>
 <button id="start" class="primary" type="button" data-target-steps="{st}" data-target-name="{esc(near["org"])}">110박자 시작</button>
 <div class="actions">
 <button class="ghost" id="save-place" type="button">저장</button>
@@ -396,6 +396,11 @@ class Site:
 <ul id="search-results" class="results"></ul>
 <p class="small">장소를 고르면 그곳에서 가장 가까운 AED까지 몇 걸음인지, 4분(480걸음) 안에 닿는지 보여 줍니다.</p>
 </section>
+<section id="saved" hidden>
+<h2>저장한 장소</h2>
+<ul id="saved-list" class="results"></ul>
+<p class="small">첫 화면이나 장소 페이지의 [저장]을 누른 곳을 이 기기에만 기억합니다(서버 전송 없음).</p>
+</section>
 <section id="quick">
 <h2>대표 장소 바로가기</h2>
 <ul class="chips">{quick}</ul>
@@ -408,7 +413,7 @@ class Site:
 <section id="gap">
 <h2>4분 밖 사각지대</h2>
 <p>AI {self.M}곳이 추천한 장소 {stats["places"]}곳 중 <b>{stats["in4"]}곳</b>은 4분(480걸음) 안에 AED가 있고, <b>{stats["over4"]}곳</b>은 없습니다. 가장 먼 곳은 가장 가까운 AED가 {stats["max_km"]}km 걸어야 합니다. <a class="link" href="{rel(prefix, "aed/none/")}">사각지대 {stats["over4"]}곳 보기</a></p>
-<p class="small">4분 = 480걸음 × 보폭 0.75m = 360m 보행(우회 보정 ×1.3) = 직선 {self.P["params"]["four_min_straight_m"]}m. AED 등록 {self.P["aed_snapshot"]["totalCount"]:,}건 중 24시간 등록 {self.P["aed_snapshot"]["hours_24h_count"]:,}건({round(self.P["aed_snapshot"]["hours_24h_ratio"] * 100, 1)}%).</p>
+<p class="small">GenRank {esc(self.week)} 주 측정 · <a class="link" href="{genrank_c("places-travel")}" target="_blank" rel="noopener">GenRank 카테고리 places-travel</a> · <a class="link" href="{genrank_c("places-cultural")}" target="_blank" rel="noopener">places-cultural</a> · <a class="link" href="{genrank_q(q1) if q1 else "#"}" target="_blank" rel="noopener">GenRank 질문 원문</a><br>4분 = 480걸음 × 보폭 0.75m = 360m 보행(우회 보정 ×1.3) = 직선 {self.P["params"]["four_min_straight_m"]}m. AED 등록 {self.P["aed_snapshot"]["totalCount"]:,}건 중 24시간 등록 {self.P["aed_snapshot"]["hours_24h_count"]:,}건({round(self.P["aed_snapshot"]["hours_24h_ratio"] * 100, 1)}%).</p>
 </section>
 {self.states_section(prefix)}'''
         title = "4분 110박자 — AI가 추천한 곳, 가장 가까운 자동심장충격기까지"
@@ -425,7 +430,7 @@ class Site:
                                   stat="4:00 · 480걸음 · 110박자", stat_color="#0E7A52",
                                   sub="AI가 추천한 그곳, 심정지가 오면 가장 가까운 자동심장충격기까지",
                                   foot=f"GenRank.com {self.week} 주 측정 · 국립중앙의료원 AED · 응급 시 119 우선"))
-        self.write_page("", self.layout("", title, desc, og_route, ld, body), title, og_route)
+        self.write_page("", self.layout("", title, desc, og_route, ld, body, body_attrs=f' data-place="{esc(p["slug"])}"'), title, og_route)
 
     # ================================================================ PLACE
     def build_place(self, p: dict):
